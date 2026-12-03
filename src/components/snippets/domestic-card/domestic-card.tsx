@@ -82,7 +82,7 @@ export const DomesticCard: React.FC<DomesticCardProps> = ({ hotel, location = "B
   const displayCardLocation = hotel.search_location || location || "India";
   const initialPrice = formatINR(hotel.price);
   const [livePrice, setLivePrice] = useState<LivePrice | null>(null);
-  const [priceLoading, setPriceLoading] = useState(!initialPrice);
+  const [priceLoading, setPriceLoading] = useState(!initialPrice && !domesticSlide);
 
   // Merge DB/prop images with any extra live images so hover can show the next photo
   const baseCandidates: string[] = hotel.images && hotel.images.length > 0
@@ -109,7 +109,7 @@ export const DomesticCard: React.FC<DomesticCardProps> = ({ hotel, location = "B
   }, [currentCardSrc, mainImgLoaded]);
 
   useEffect(() => {
-    if (initialPrice || !hotel.name) {
+    if (initialPrice || domesticSlide || !hotel.name) {
       setPriceLoading(false);
       return;
     }
@@ -123,7 +123,7 @@ export const DomesticCard: React.FC<DomesticCardProps> = ({ hotel, location = "B
     return () => {
       active = false;
     };
-  }, [hotel.name, displayCardLocation, initialPrice]);
+  }, [hotel.name, displayCardLocation, initialPrice, domesticSlide]);
 
   const resolvedPrice = initialPrice || livePrice?.price || "";
   const resolvedRawPrice = hotel.rawPrice || livePrice?.rawPrice || 0;

@@ -34,6 +34,55 @@ export function searchKeys(env: SerpSecrets) {
 }
 
 const retryAfter = new Map<string, number>();
+const quotaLeft = new Map<string, { left: number; checkedAt: number }>();
+const ACCOUNT_TTL_MS = 120_000;
+
+async function checkKeyQuota(key: string): Promise<number> {
+  const cached = quotaLeft.get(key);
+  if (cached && Date.now() - cached.checkedAt < ACCOUNT_TTL_MS) {
+    return cached.left;
+  }
+  try {
+    const res = await fetch(
+      `https://serpapi.com/account.json?api_key=${encodeURIComponent(key)}`,
+      { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(4000) }
+    );
+    if (!res.ok) {
+      quotaLeft.set(key, { left: 0, checkedAt: Date.now() });
+      return 0;
+    }
+    const info = (await res.json().catch(() => ({}))) as {
+      total_searches_left?: number;
+      plan_searches_left?: number;
+    };
+    const left =
+      typeof info.total_searches_left === "number"
+        ? info.total_searches_left
+        : typeof info.plan_searches_left === "number"
+        ? info.plan_searches_left
+        : 1;
+    quotaLeft.set(key, { left, checkedAt: Date.now() });
+    if (left <= 0) retryAfter.set(key, Date.now() + ACCOUNT_TTL_MS);
+    return left;
+  } catch {
+    return 1; // If account check times out, still allow search attempt
+  }
+}
+
+async function orderAvailableKeys(keys: string[]): Promise<string[]> {
+  const now = Date.now();
+  const active = keys.filter((k) => (retryAfter.get(k) || 0) <= now);
+  if (active.length <= 1) return active;
+
+  // Check all keys in parallel at once (0 search credits) and pick keys with tokens left first
+  const results = await Promise.all(
+    active.map(async (key) => ({ key, left: await checkKeyQuota(key) }))
+  );
+  return results
+    .filter((r) => r.left > 0)
+    .sort((a, b) => b.left - a.left)
+    .map((r) => r.key);
+}
 
 export async function serpSearch(params: URLSearchParams, keys: string[]) {
   const query = new URLSearchParams(params);
@@ -42,8 +91,9 @@ export async function serpSearch(params: URLSearchParams, keys: string[]) {
   let lastStatus = keys.length ? 429 : 503;
   let lastError = keys.length ? "Search quota exhausted" : "Search keys unavailable";
 
-  for (const key of keys) {
-    if ((retryAfter.get(key) || 0) > Date.now()) continue;
+  const orderedKeys = await orderAvailableKeys(keys);
+
+  for (const key of orderedKeys) {
     query.set("api_key", key);
     try {
       const response = await fetch("https://serpapi.com/search.json?" + query, {
@@ -60,6 +110,7 @@ export async function serpSearch(params: URLSearchParams, keys: string[]) {
 
       if (isQuotaOrAuth || !response.ok || errMsg) {
         retryAfter.set(key, Date.now() + (response.status === 429 ? 60_000 : 300_000));
+        quotaLeft.set(key, { left: 0, checkedAt: Date.now() });
         lastStatus = response.status || 429;
         lastError = errMsg || "SerpApi key failed";
         continue;

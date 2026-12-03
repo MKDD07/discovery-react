@@ -5,7 +5,6 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { fetchPexelsVideo, pickVideoUrl } from "../pexels/PexelsMediaSection";
-import { extractHotels, searchHotels } from "../../../services/serpApi";
 import "./holiday-packages.css";
 
 interface HolidayPackage {
@@ -112,7 +111,6 @@ const PACKAGES: HolidayPackage[] = [
 
 export const HolidayPackagesSection: React.FC = () => {
   const [videos, setVideos] = useState<Record<string, { url: string; poster: string }>>({});
-  const [prices, setPrices] = useState<Record<string, number>>({});
 
   useEffect(() => {
     let active = true;
@@ -129,21 +127,6 @@ export const HolidayPackagesSection: React.FC = () => {
               ...prev,
               [pkg.slug]: { url, poster: v.image || pkg.fallbackPoster },
             }));
-          }
-        })
-        .catch(() => {});
-
-      // Enrich starting price from live SerpApi hotel rates × nights when available
-      searchHotels({ q: `hotels in ${pkg.title} ${pkg.country}`, currency: "INR" })
-        .then((data) => {
-          if (!active || data?.offline) return;
-          const hotels = extractHotels(data, 3);
-          const nightly = hotels
-            .map((h) => h.rawPrice)
-            .filter((n) => typeof n === "number" && n > 0);
-          if (nightly.length > 0) {
-            const minNightly = Math.min(...nightly);
-            setPrices((prev) => ({ ...prev, [pkg.slug]: minNightly * pkg.nights }));
           }
         })
         .catch(() => {});
@@ -190,7 +173,7 @@ export const HolidayPackagesSection: React.FC = () => {
           >
             {PACKAGES.map((pkg) => {
               const media = videos[pkg.slug];
-              const price = prices[pkg.slug] || pkg.startingPrice;
+              const price = pkg.startingPrice;
 
               return (
                 <SwiperSlide key={pkg.slug}>
