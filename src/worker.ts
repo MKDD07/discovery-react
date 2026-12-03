@@ -1992,17 +1992,24 @@ Output ONLY valid JSON matching this schema:
     // ── 7.5. GET /api/hotels — query hotels from D1 (saves SerpAPI quota) ─
     if (url.pathname === "/api/hotels" && request.method === "GET") {
       if (env.PLACES_DB) {
-        const rows = await env.PLACES_DB.prepare("SELECT slug, hotels_json FROM destination_hotels").all();
-        const catalog = Object.fromEntries(rows.results.map((row: {slug: string; hotels_json: string}) =>
-          [row.slug, JSON.parse(row.hotels_json)]));
-        return Response.json(queryHotelCatalog(catalog, url.searchParams), { headers: corsHeaders });
+        try {
+          const rows = await env.PLACES_DB.prepare("SELECT slug, hotels_json FROM destination_hotels").all();
+          if (rows?.results?.length) {
+            const catalog = Object.fromEntries(
+              rows.results.map((row: { slug: string; hotels_json: string }) => [
+                row.slug,
+                JSON.parse(row.hotels_json || "[]"),
+              ])
+            );
+            return Response.json(queryHotelCatalog(catalog, url.searchParams), { headers: corsHeaders });
+          }
+        } catch (err) {
+          console.warn("/api/hotels PLACES_DB fallback:", err);
+        }
       }
       const hotelsDb = env?.HOTELS_DB;
       if (!hotelsDb) {
-        return new Response(JSON.stringify({ error: "HOTELS_DB binding not found" }), {
-          status: 503,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
-        });
+        return Response.json({ success: true, hotels: [], total: 0 }, { headers: corsHeaders });
       }
       await ensureHotelsTable(hotelsDb);
 

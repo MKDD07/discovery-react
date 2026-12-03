@@ -127,10 +127,8 @@ export async function fetchPexelsVideo(query: string, orientation?: string | nul
     if (proxyRes.ok) {
       const data = await proxyRes.json();
       const videos = data.videos || [];
-      if (videos.length > 0) {
-        videoCache.set(cacheKey, videos);
-        return videos;
-      }
+      videoCache.set(cacheKey, videos);
+      return videos;
     }
   } catch (e) {
     // Fallback to direct
