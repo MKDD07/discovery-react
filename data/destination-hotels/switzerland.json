@@ -1,0 +1,322 @@
+[
+  {
+    "place_id": "ChIJA3rwat1xhUcRKZxeGFYI5Ek",
+    "name": "The Chedi Andermatt",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLe2uphPLGzudZOnocIZJKcv479ARceWZ8-LueNVfxLen2q3Zf_70i6Zd2qdASj7yKdRVeFs8SHjsZ5-zRYCD3gVg17JujYjiISfeWwUys-zPyaz4lrR-29fwNi3SSyZplOuZ-k=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe2uphPLGzudZOnocIZJKcv479ARceWZ8-LueNVfxLen2q3Zf_70i6Zd2qdASj7yKdRVeFs8SHjsZ5-zRYCD3gVg17JujYjiISfeWwUys-zPyaz4lrR-29fwNi3SSyZplOuZ-k=w1000-h1000-c-n"
+    ],
+    "address": "Gotthardstrasse 4, 6490 Andermatt, Switzerland",
+    "type": "Hotel",
+    "rating": 4.6,
+    "reviews": 2841,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=The+Chedi+Andermatt&query_place_id=ChIJA3rwat1xhUcRKZxeGFYI5Ek"
+  },
+  {
+    "place_id": "ChIJDQ5XCg52hUcReoo3d_tp3Lo",
+    "name": "Hôtel des Alpes Airolo",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfwpOLVP8ukTADWPWC2G8ZBJseE5Nezr4gdAbOw3oRHZXEv_oZiJ4y87szcMaxjp5TywOc43fXHD2ySphDDLLyKhfLDsD_GK67TLejbihmPN80rchXThged3hs8sMbDEI1uVpUNJOEGCBo=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfwpOLVP8ukTADWPWC2G8ZBJseE5Nezr4gdAbOw3oRHZXEv_oZiJ4y87szcMaxjp5TywOc43fXHD2ySphDDLLyKhfLDsD_GK67TLejbihmPN80rchXThged3hs8sMbDEI1uVpUNJOEGCBo=w1000-h1000-c-n"
+    ],
+    "address": "Via della Stazione 35, 6780 Airolo, Switzerland",
+    "type": "Hotel",
+    "rating": 4,
+    "reviews": 632,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+des+Alpes+Airolo&query_place_id=ChIJDQ5XCg52hUcReoo3d_tp3Lo"
+  },
+  {
+    "place_id": "ChIJLZuJMKV1hUcRLROpFgSQ0ls",
+    "name": "Hotel Forni",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdjQEemjq0BTSKsUjMbz1rV30VXLnehuFBx89EJlXANeDrWgidN5ewi-JFiKtgiLhPdunlol_vk-WfiXuQdt_3X8MR3ypqmQw9GC5mpuLE-R4xWJ-fa8zo4uQV-JPWKWn7_Kjtj=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdjQEemjq0BTSKsUjMbz1rV30VXLnehuFBx89EJlXANeDrWgidN5ewi-JFiKtgiLhPdunlol_vk-WfiXuQdt_3X8MR3ypqmQw9GC5mpuLE-R4xWJ-fa8zo4uQV-JPWKWn7_Kjtj=w1000-h1000-c-n"
+    ],
+    "address": "Via della Stazione 19, 6780 Airolo, Switzerland",
+    "type": "Hotel",
+    "rating": 4.2,
+    "reviews": 471,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Forni&query_place_id=ChIJLZuJMKV1hUcRLROpFgSQ0ls"
+  },
+  {
+    "place_id": "ChIJxZ-HeCJ3hUcR9YzVSXWzSIQ",
+    "name": "Osteria Bäkar",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcaTlnHn5k8jH_rTQcqnIwNZukifU5zBu6uhZYlSJIkeK6ZuUuHo_GgQoadWkmYH1ltZZjzu-rRmr-G9A-N3XJfdHo_ZiNQLrpTM09DeaoPKpvF4iz37TUYXmCq3Km6_g-yzGYpNwrW8tc=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcaTlnHn5k8jH_rTQcqnIwNZukifU5zBu6uhZYlSJIkeK6ZuUuHo_GgQoadWkmYH1ltZZjzu-rRmr-G9A-N3XJfdHo_ZiNQLrpTM09DeaoPKpvF4iz37TUYXmCq3Km6_g-yzGYpNwrW8tc=w1000-h1000-c-n"
+    ],
+    "address": "Via Villa 44, 6781 Bedretto, Switzerland",
+    "type": "Restaurant",
+    "rating": 4.8,
+    "reviews": 44,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Osteria+B%C3%A4kar&query_place_id=ChIJxZ-HeCJ3hUcR9YzVSXWzSIQ"
+  },
+  {
+    "place_id": "ChIJ9-92ViJ1hUcR4yvdrOz7V-U",
+    "name": "Osteria TREMOLA San Gottardo Bed & Bike",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeFHGvkO-jAsLjRWVu4_dJR2awi28TZ9jGs4xrXuZd3e91HvTXIgZcTWzmSENHfJrGjSny-hbfBC8fyIb2VwAxWhcCmVCLaHOmD6pMaUxHo2zxluUYU6qYJ0y0tsIb92uCnQaHz=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeFHGvkO-jAsLjRWVu4_dJR2awi28TZ9jGs4xrXuZd3e91HvTXIgZcTWzmSENHfJrGjSny-hbfBC8fyIb2VwAxWhcCmVCLaHOmD6pMaUxHo2zxluUYU6qYJ0y0tsIb92uCnQaHz=w1000-h1000-c-n"
+    ],
+    "address": "Via S. Gottardo 69, 6780 Airolo, Switzerland",
+    "type": "Hotel",
+    "rating": 4.8,
+    "reviews": 213,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Osteria+TREMOLA+San+Gottardo+Bed+%26+Bike&query_place_id=ChIJ9-92ViJ1hUcR4yvdrOz7V-U"
+  },
+  {
+    "place_id": "ChIJrQVGkztvhUcRo61LHHympE0",
+    "name": "Hotel Gotthard",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW2GkScdR78itylsTbmy-ZdvR5uzBctbLFtwgWc-jF95IwrXz-MMH6JRzDyBX7mZWaNapGbPAM4W1a1utoZSFDLwxCGD2Bo-9EALDOiO7hbiwpZqARA8PuBv97ze7is5oGZjntecs9KpFQExFIVW5sFc2l4rUIWukTFrGj6V2KoHQALGndfWXZHLkQ=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-proxy/AIM7gW2GkScdR78itylsTbmy-ZdvR5uzBctbLFtwgWc-jF95IwrXz-MMH6JRzDyBX7mZWaNapGbPAM4W1a1utoZSFDLwxCGD2Bo-9EALDOiO7hbiwpZqARA8PuBv97ze7is5oGZjntecs9KpFQExFIVW5sFc2l4rUIWukTFrGj6V2KoHQALGndfWXZHLkQ=w1000-h1000-c-n"
+    ],
+    "address": "Gotthardstrasse 25, 6487 Göschenen, Switzerland",
+    "type": "Hotel",
+    "rating": 4,
+    "reviews": 125,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Gotthard&query_place_id=ChIJrQVGkztvhUcRo61LHHympE0"
+  },
+  {
+    "place_id": "ChIJa4E_fJJxhUcRM0cYzUcYjHk",
+    "name": "Hotel Bergidyll - Riders Haven - Self Check in",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcKPS98toi0YhPGnAEMcaweh8Usuoe_yZ1pnJuFwycW79disNFqg3prgcQffphx3sao_z4yGYCTgFlIyE42k7sSN22wLNRClJ9u-pAqcRQ0EhdU5Oicjj4BTTNdTHrVgw8-zWaI=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcKPS98toi0YhPGnAEMcaweh8Usuoe_yZ1pnJuFwycW79disNFqg3prgcQffphx3sao_z4yGYCTgFlIyE42k7sSN22wLNRClJ9u-pAqcRQ0EhdU5Oicjj4BTTNdTHrVgw8-zWaI=w1000-h1000-c-n"
+    ],
+    "address": "Gotthardstrasse 39, 6490 Andermatt, Switzerland",
+    "type": "Hotel",
+    "rating": 4.1,
+    "reviews": 504,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Bergidyll+-+Riders+Haven+-+Self+Check+in&query_place_id=ChIJa4E_fJJxhUcRM0cYzUcYjHk"
+  },
+  {
+    "place_id": "ChIJEXU14Y1xhUcRemiWSzOod5A",
+    "name": "Radisson Blu Hotel Reussen, Andermatt",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdBoxEubzqYKd__GHri8s-VSGpYm1DUdXovBH_m0vuhVJKYQG3dqgJXXc9kqXwVpLwsiuxb9H6XFjrQ-jgCI3j6H0gU6bxzy94Q8xGMQYuFP9r0Em6AC0IqRvvenitV4Fzero3kQmmsrgg=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdBoxEubzqYKd__GHri8s-VSGpYm1DUdXovBH_m0vuhVJKYQG3dqgJXXc9kqXwVpLwsiuxb9H6XFjrQ-jgCI3j6H0gU6bxzy94Q8xGMQYuFP9r0Em6AC0IqRvvenitV4Fzero3kQmmsrgg=w1000-h1000-c-n"
+    ],
+    "address": "Bärengasse 1, 6490 Andermatt, Switzerland",
+    "type": "Hotel",
+    "rating": 4.5,
+    "reviews": 1503,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Hotel+Reussen%2C+Andermatt&query_place_id=ChIJEXU14Y1xhUcRemiWSzOod5A"
+  },
+  {
+    "place_id": "ChIJd_4XTctxhUcR2rVC2Twmjrs",
+    "name": "Taurus Tell Andermatt",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLepnN-a7dsmFzkyZI_XjqEHaSGvV55TRB0LryF1DtL79REUesm88TdCr12IZMs20OmHkXcwwGFe6qqCHW9TNJEwrUQSSR5QMod5oK0X5Q14LwPY84BP0kvgf4rmEAFr7TfSfCuwYkAjyoJ_=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLepnN-a7dsmFzkyZI_XjqEHaSGvV55TRB0LryF1DtL79REUesm88TdCr12IZMs20OmHkXcwwGFe6qqCHW9TNJEwrUQSSR5QMod5oK0X5Q14LwPY84BP0kvgf4rmEAFr7TfSfCuwYkAjyoJ_=w1000-h1000-c-n"
+    ],
+    "address": "Gotthardstrasse 97, 6490 Andermatt, Switzerland",
+    "type": "Restaurant",
+    "rating": 4.9,
+    "reviews": 85,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Taurus+Tell+Andermatt&query_place_id=ChIJd_4XTctxhUcR2rVC2Twmjrs"
+  },
+  {
+    "place_id": "ChIJxyM9-QoKhUcRjS8-6DpnzX0",
+    "name": "Albergo Ristorante Baldi",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfiIbPVwI3XqTuZ8v9Rmu5cnv-A7Y2m5MmDhDld6j-Ruojpd6dJl8jU28mR_QCkLcaSrsdtuyI7PH86LWQxsOmX3P_JPnXMW1JGloXQ8lM3WBQ94iOuxrZndrgvfOkaIvCnpI1YAEUZNGLF=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfiIbPVwI3XqTuZ8v9Rmu5cnv-A7Y2m5MmDhDld6j-Ruojpd6dJl8jU28mR_QCkLcaSrsdtuyI7PH86LWQxsOmX3P_JPnXMW1JGloXQ8lM3WBQ94iOuxrZndrgvfOkaIvCnpI1YAEUZNGLF=w1000-h1000-c-n"
+    ],
+    "address": "Strada di Rodi 22, 6772 Rodi-Fiesso, Switzerland",
+    "type": "Hotel",
+    "rating": 4.3,
+    "reviews": 389,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Albergo+Ristorante+Baldi&query_place_id=ChIJxyM9-QoKhUcRjS8-6DpnzX0"
+  },
+  {
+    "place_id": "ChIJLZuJMKV1hUcRegS2ohDI83o",
+    "name": "Hotel Garni BB Motta",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLceEnyH1lFhK1Cc0ied81ldEUWlHyEZI_iQx1omEQf0ornOW6Ks6mUE5RVq5JGfFK1uNo7iLfJ2u0_LeV-_QNAirY3ayyILMDjIKPBXOQh4-KPvkIampYhw8xij8HkpyAy3=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLceEnyH1lFhK1Cc0ied81ldEUWlHyEZI_iQx1omEQf0ornOW6Ks6mUE5RVq5JGfFK1uNo7iLfJ2u0_LeV-_QNAirY3ayyILMDjIKPBXOQh4-KPvkIampYhw8xij8HkpyAy3=w1000-h1000-c-n"
+    ],
+    "address": "Via S. Gottardo 43, 6780 Airolo, Switzerland",
+    "type": "Hotel",
+    "rating": 4.3,
+    "reviews": 176,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Garni+BB+Motta&query_place_id=ChIJLZuJMKV1hUcRegS2ohDI83o"
+  },
+  {
+    "place_id": "ChIJo0VT8I52hUcR030UV6MSZQs",
+    "name": "Felsenhotel La Claustra",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW2AgovD2j2VwWsbBwzQWFLQVMloFYrbyc2qmvLVz4OsMMs3JMklpuafpboCwl9MbX3i0PQsDK8jakrGB9GUdIzwL5K5d3QBu4jYCNlK-dMkKVTgRMYJSJOH6AL7K-O6_LVIMAWect2T3EV55dwNOBvhq44p31KniJyezs6bXeYkymiAkL9N9wU=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-proxy/AIM7gW2AgovD2j2VwWsbBwzQWFLQVMloFYrbyc2qmvLVz4OsMMs3JMklpuafpboCwl9MbX3i0PQsDK8jakrGB9GUdIzwL5K5d3QBu4jYCNlK-dMkKVTgRMYJSJOH6AL7K-O6_LVIMAWect2T3EV55dwNOBvhq44p31KniJyezs6bXeYkymiAkL9N9wU=w1000-h1000-c-n"
+    ],
+    "address": "Via S. Gottardo, 6780 Airolo, Switzerland",
+    "type": "Indoor lodging",
+    "rating": 4.3,
+    "reviews": 52,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Felsenhotel+La+Claustra&query_place_id=ChIJo0VT8I52hUcR030UV6MSZQs"
+  },
+  {
+    "place_id": "ChIJFXOei4oLhUcRMnscf2bwRxc",
+    "name": "Pensione VAIS",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfh4wwiIWSENcmhRSBTEpP53X7OFi2VywW28WA3pb0ZkctJPXNgtM0Azff3KLrYnBLtgyJB87eNyFIzgQ6Has5zLzKAphuUEiMWFX_qF5Y0LSloxOKr6WQKWSDKR_ouTzV5Wm8=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfh4wwiIWSENcmhRSBTEpP53X7OFi2VywW28WA3pb0ZkctJPXNgtM0Azff3KLrYnBLtgyJB87eNyFIzgQ6Has5zLzKAphuUEiMWFX_qF5Y0LSloxOKr6WQKWSDKR_ouTzV5Wm8=w1000-h1000-c-n"
+    ],
+    "address": "Strada Cantonale 164, 6776 Quinto, Switzerland",
+    "type": "Hotel",
+    "rating": 4.6,
+    "reviews": 8,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Pensione+VAIS&query_place_id=ChIJFXOei4oLhUcRMnscf2bwRxc"
+  },
+  {
+    "place_id": "ChIJVcIe4ENxhUcRPvLMqApKo2U",
+    "name": "Hotel Sonne",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeOklGRZ2yJixgmLkd1Mxy_jFz4zmEXf9KTlAT3OeOGjKugoN_7Ql8pKNSNMqUIrfrpoWSzlAxWbgNwFm-WFKO5AuyO013w4QWaTxS9H6tp0l9cbFbP36RRaUPjNm_5sxGp7WSUf8e5dXU=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeOklGRZ2yJixgmLkd1Mxy_jFz4zmEXf9KTlAT3OeOGjKugoN_7Ql8pKNSNMqUIrfrpoWSzlAxWbgNwFm-WFKO5AuyO013w4QWaTxS9H6tp0l9cbFbP36RRaUPjNm_5sxGp7WSUf8e5dXU=w1000-h1000-c-n"
+    ],
+    "address": "Gotthardstrasse 76, 6490 Andermatt, Switzerland",
+    "type": "Fondue restaurant",
+    "rating": 4.3,
+    "reviews": 624,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Sonne&query_place_id=ChIJVcIe4ENxhUcRPvLMqApKo2U"
+  },
+  {
+    "place_id": "ChIJs3FkqaCghUcRkSFyvmo_Qck",
+    "name": "Motel Gottardo Sud",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLf061aH4sPyl2CnzToxrBpyo6ZvUUYi_4RRSwQ6kD19tLiPD4vR-pE2TF0kCfJaKy-dGGNiBfTqKoxx6zmGVwI13Jf4lU1hKYX-ejK0cQYN178ngbsusPuXwBdPKDYTN6wVcR0zxw=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLf061aH4sPyl2CnzToxrBpyo6ZvUUYi_4RRSwQ6kD19tLiPD4vR-pE2TF0kCfJaKy-dGGNiBfTqKoxx6zmGVwI13Jf4lU1hKYX-ejK0cQYN178ngbsusPuXwBdPKDYTN6wVcR0zxw=w1000-h1000-c-n"
+    ],
+    "address": "Via di Mezzo 16, 6776 Quinto, Switzerland",
+    "type": "Motel",
+    "rating": 4.2,
+    "reviews": 663,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Motel+Gottardo+Sud&query_place_id=ChIJs3FkqaCghUcRkSFyvmo_Qck"
+  },
+  {
+    "place_id": "ChIJk9OP541xhUcRu5qcWcomSUg",
+    "name": "Boutique Hotel The River House",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdD7-ADenwR3nQvQSV77vHfNgQAuNLaveH3kViCMlvsb81BIytrCnwqLFV_ZvuSojecm1mkA82mOSAJm1c3C2lpahdr_dc7mPGKRqn7kz60bKStfYNdnTVZMIbkLEjXajH6hxk=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdD7-ADenwR3nQvQSV77vHfNgQAuNLaveH3kViCMlvsb81BIytrCnwqLFV_ZvuSojecm1mkA82mOSAJm1c3C2lpahdr_dc7mPGKRqn7kz60bKStfYNdnTVZMIbkLEjXajH6hxk=w1000-h1000-c-n"
+    ],
+    "address": "Gotthardstrasse 58, 6490 Andermatt, Switzerland",
+    "type": "Hotel",
+    "rating": 4.7,
+    "reviews": 403,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Boutique+Hotel+The+River+House&query_place_id=ChIJk9OP541xhUcRu5qcWcomSUg"
+  },
+  {
+    "place_id": "ChIJk0Zti41xhUcR2qrs-VJFSXw",
+    "name": "Alpenhotel Schlüssel",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeryZhdff6lpQ8mKDnepYhYF_nnCTUjrXEkqjhMPkQ0o_eMhtc7x3h83XcJW0BQ-h629vU6qznmPyum0i3ER6kk0VqbsqrPK9MPAvi-gQpbURfNCjcmr1I94YOwZFSVC-R0nA0iWw=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeryZhdff6lpQ8mKDnepYhYF_nnCTUjrXEkqjhMPkQ0o_eMhtc7x3h83XcJW0BQ-h629vU6qznmPyum0i3ER6kk0VqbsqrPK9MPAvi-gQpbURfNCjcmr1I94YOwZFSVC-R0nA0iWw=w1000-h1000-c-n"
+    ],
+    "address": "am Gotthard CH, Gotthardstrasse 30, 6490 Andermatt, Switzerland",
+    "type": "Hotel",
+    "rating": 4.8,
+    "reviews": 377,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Alpenhotel+Schl%C3%BCssel&query_place_id=ChIJk0Zti41xhUcR2qrs-VJFSXw"
+  },
+  {
+    "place_id": "ChIJV-9u7nQ2j0cRQ6l7vxemVZY",
+    "name": "Hotel Alpen Resort & SPA",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfnLHEA3NN9ovuwB7VW2DVpk7uaV-Zu_Fq-hEJe1x4ibVNoH_SIJ5E9qHOOWpJM0qQK_Qo6oqh28YDk_TJG6u6K97i0Gq5S9-T2u88_SPt_Wdark_l324dsVN-CWy6mbk0YC5s=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfnLHEA3NN9ovuwB7VW2DVpk7uaV-Zu_Fq-hEJe1x4ibVNoH_SIJ5E9qHOOWpJM0qQK_Qo6oqh28YDk_TJG6u6K97i0Gq5S9-T2u88_SPt_Wdark_l324dsVN-CWy6mbk0YC5s=w1000-h1000-c-n"
+    ],
+    "address": "Spissstrasse 52, 3920 Zermatt, Switzerland",
+    "type": "Hotel",
+    "rating": 4.6,
+    "reviews": 1854,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Alpen+Resort+%26+SPA&query_place_id=ChIJV-9u7nQ2j0cRQ6l7vxemVZY"
+  },
+  {
+    "place_id": "ChIJ7VYWyoU1j0cRDKBm7K96w2E",
+    "name": "CERVO Mountain Resort",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLczYyPeqm6OXORm71HJVZQqEueaek8vnr8RADbxrNcojFSqvQid1Atl3HXjUiOS_HFrytyobdt2GzkFJ8lEZVfbSK3FIMlTJH3mYZM8h2hvJPTn-_Fs8OkIzhxlpKHPDUgd6FljNA=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLczYyPeqm6OXORm71HJVZQqEueaek8vnr8RADbxrNcojFSqvQid1Atl3HXjUiOS_HFrytyobdt2GzkFJ8lEZVfbSK3FIMlTJH3mYZM8h2hvJPTn-_Fs8OkIzhxlpKHPDUgd6FljNA=w1000-h1000-c-n"
+    ],
+    "address": "Riedweg 156, 3920 Zermatt, Switzerland",
+    "type": "Resort hotel",
+    "rating": 4.7,
+    "reviews": 1541,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=CERVO+Mountain+Resort&query_place_id=ChIJ7VYWyoU1j0cRDKBm7K96w2E"
+  },
+  {
+    "place_id": "ChIJQ5_KCvaLj0cR7Tr7nK8MTsE",
+    "name": "Frutt Mountain Resort",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeDah__XwGYvVF6YUb1OrBV6h46KbOGX8XfHnK_jSY1w3X59rBjD7pci8E9qLsj9fTUXWLdkgthK8DciN0kakiWFDbVxUHNGwmqBQ74eY25462Odo_X3d_c8ZveiUGnMlFFy2Lf=w1000-h1000-c-n",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeDah__XwGYvVF6YUb1OrBV6h46KbOGX8XfHnK_jSY1w3X59rBjD7pci8E9qLsj9fTUXWLdkgthK8DciN0kakiWFDbVxUHNGwmqBQ74eY25462Odo_X3d_c8ZveiUGnMlFFy2Lf=w1000-h1000-c-n"
+    ],
+    "address": "Frutt 9, 6068 Kerns, Switzerland",
+    "type": "Resort hotel",
+    "rating": 4.5,
+    "reviews": 1190,
+    "price": "",
+    "rawPrice": 0,
+    "location": "Swiss Alps Switzerland",
+    "link": "https://www.google.com/maps/search/?api=1&query=Frutt+Mountain+Resort&query_place_id=ChIJQ5_KCvaLj0cR7Tr7nK8MTsE"
+  }
+]

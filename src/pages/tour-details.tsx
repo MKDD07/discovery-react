@@ -5,6 +5,7 @@ import TourBreadcrumbs from "../components/sections/tour-details/tour-breadcrumb
 import TourDetails from "../components/sections/tour-details/tour-details";
 import TourArea from "../components/sections/tour-details/tour-area";
 import SEO from "../components/snippets/seo/SEO";
+import ResortProfile, { resort } from "../components/sections/tour-details/resort-profile";
 
 interface TourDetailsPageProps {
   tourName?: string;
@@ -23,11 +24,12 @@ const TourDetailsPage: React.FC<TourDetailsPageProps> = ({
   initialHotel,
   onBackHome,
 }) => {
+  const isResort = initialHotel?.place_id ? initialHotel.place_id === resort.place_id : tourName.toLowerCase() === resort.name.toLowerCase();
   return (
     <>
       <SEO
-        title={`${tourName} | Luxury Stay in ${location}`}
-        description={`Reserve your stay at ${tourName} in ${location}. Best price guarantee, live rate computation, verified 5-star amenities & 24/7 concierge support.`}
+        title={`${tourName} | ${location}`}
+        description={`Explore ${tourName} in ${location}, including property information, location and booking options.`}
         keywords={[tourName, location, `${tourName} booking`, `${location} luxury hotels`, "Discovery Convoy"]}
         url={`https://discoveryconvoy.com/tour/${encodeURIComponent(tourName)}`}
         type="product"
@@ -35,7 +37,7 @@ const TourDetailsPage: React.FC<TourDetailsPageProps> = ({
           "@context": "https://schema.org",
           "@type": "Hotel",
           name: tourName,
-          description: `Luxury accommodations at ${tourName} located in ${location}.`,
+          description: `Accommodation at ${tourName} in ${location}.`,
           address: {
             "@type": "PostalAddress",
             addressLocality: location,
@@ -45,6 +47,7 @@ const TourDetailsPage: React.FC<TourDetailsPageProps> = ({
       />
       <Header />
       <main>
+        {isResort ? <ResortProfile /> : <>
         {/* Section 1: Breadcrumbs */}
         <TourBreadcrumbs tourName={tourName} location={location} onBackHome={onBackHome} />
 
@@ -56,6 +59,7 @@ const TourDetailsPage: React.FC<TourDetailsPageProps> = ({
           cardOriginalPrice={cardOriginalPrice}
           initialHotel={initialHotel}
         />
+        </>}
 
         {/* Section 3: Tour Area (tp-tour-area) */}
         <TourArea location={location} />

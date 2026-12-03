@@ -1,146 +1,150 @@
-import React from "react";
-import { SerpFlightResult } from "../../../services/serpApi";
+import React, { useState } from "react";
+import { SerpFlightResult, airlineLogoUrl } from "../../../services/serpApi";
+import { formatINR } from "../../../services/inr";
+import "./flight-card.css";
 
 export interface FlightCardProps {
   flight: SerpFlightResult;
   onBook?: (flight: SerpFlightResult) => void;
 }
 
+function parseAirport(value: string, explicitCode?: string) {
+  const codeMatch = value.match(/^([A-Z]{3})\b/);
+  const parenMatch = value.match(/\(([^)]+)\)/);
+  const code = explicitCode || codeMatch?.[1] || value.slice(0, 3).toUpperCase();
+  const city = parenMatch?.[1] || (codeMatch ? value.replace(codeMatch[0], "").trim() : value);
+  return { code, city: city || code };
+}
+
+function formatFlightTime(value: string): { time: string; date?: string } {
+  const m = value.trim().match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})$/);
+  if (!m) return { time: value };
+  const [hStr, min] = m[2].split(":");
+  const h = Number(hStr);
+  const period = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 || 12;
+  const dateObj = new Date(`${m[1]}T00:00:00`);
+  const date = isNaN(dateObj.getTime())
+    ? m[1]
+    : dateObj.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  return { time: `${String(h12).padStart(2, "0")}:${min} ${period}`, date };
+}
+
 export const FlightCard: React.FC<FlightCardProps> = ({ flight, onBook }) => {
+  const [logoError, setLogoError] = useState(false);
+
   const formatDuration = (mins: number) => {
     const hrs = Math.floor(mins / 60);
     const m = mins % 60;
-    return `${hrs}h ${m > 0 ? `${m}m` : ""}`;
+    return `${hrs}h${m > 0 ? ` ${m}m` : ""}`;
+  };
+
+  const fromInfo = parseAirport(flight.from, flight.fromCode);
+  const toInfo = parseAirport(flight.to, flight.toCode);
+  const dep = formatFlightTime(flight.departure);
+  const arr = formatFlightTime(flight.arrival);
+  const formattedPrice = formatINR(flight.price, flight.currency);
+  const logoSrc = !logoError ? airlineLogoUrl(flight.airline, flight.logo) : "";
+  const stopsLabel =
+    flight.stops === 0
+      ? "Non-stop"
+      : `${flight.stops} Stop${flight.stops > 1 ? "s" : ""}${flight.layoverText ? ` · ${flight.layoverText}` : ""}`;
+
+  const handleBook = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (onBook) {
+      onBook(flight);
+      return;
+    }
+    window.history.pushState({ flight }, "", "/contact");
+    window.dispatchEvent(new PopStateEvent("popstate", { state: { flight } }));
   };
 
   return (
-    <div
-      className="tp-tour-item tp-flight-card w-100 h-100 d-flex flex-column justify-content-between py-2"
-      style={{
-        width: "100%",
-        transform: "none",
-        transition: "none",
-      }}
-    >
-      <div>
-        {/* Top Airline Header & Badge & Price */}
-        <div className="d-flex align-items-center justify-content-between p-3 border-bottom">
-          <div className="d-flex align-items-center gap-2">
-            <div
-              className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-              style={{
-                width: "40px",
-                height: "40px",
-                overflow: "hidden",
-              }}
-            >
-              {flight.logo ? (
-                <img
-                  src={flight.logo}
-                  alt={flight.airline}
-                  style={{ width: "24px", height: "24px", objectFit: "contain" }}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              ) : (
-                <i className="fa-solid fa-plane" style={{ color: "#ff5e14" }}></i>
-              )}
-            </div>
-            <div>
-              <h4 className="tp-tour-title fw-600 mb-0" style={{ fontSize: "16px" }}>
-                <a href="#flight-details" onClick={(e) => e.preventDefault()}>
-                  {flight.airline}
-                </a>
-              </h4>
-              <div className="tp-tour-review">
-                <span>
-                  <i className="fa-solid fa-star"></i>
-                </span>
-                <span className="tp-tour-review-score tp-ff-inter">
-                  {flight.stops === 0 ? "Non-stop" : `${flight.stops} Stop`}
-                </span>
-              </div>
-            </div>
+    <article className="tp-tour-item tp-flight-card flight-card-redesign w-100">
+      <div className="flight-card-header">
+        <div className="flight-airline-wrap">
+          <div className="flight-airline-logo">
+            {logoSrc ? (
+              <img
+                src={logoSrc}
+                alt={flight.airline}
+                loading="lazy"
+                onError={() => setLogoError(true)}
+              />
+            ) : (
+              <i className="fa-solid fa-plane" aria-hidden="true"></i>
+            )}
           </div>
-
-          {/* Top Right Corner Price */}
-          <div className="tp-tour-price text-end flex-shrink-0">
-            <div className="tp-tour-top-price d-flex align-items-center justify-content-end gap-2">
-              <span className="tp-tour-prefix">From:</span>
-            </div>
-            <div className="tp-tour-bottom-price">
-              <span className="tp-tour-new-price fw-700">{flight.price}</span>
-              <span className="tp-tour-suffix">/passenger</span>
+          <div className="min-w-0">
+            <h4 className="flight-airline-name">{flight.airline}</h4>
+            <div className="flight-airline-sub">
+              {[flight.flightNumber, flight.travelClass || "Economy", dep.date].filter(Boolean).join(" · ")}
             </div>
           </div>
         </div>
 
-        {/* Route Details Content */}
-        <div className="tp-tour-content pt-20 pb-25">
-          <div className="d-flex align-items-center justify-content-between text-center mb-15">
-            {/* Departure */}
-            <div className="text-start">
-              <span className="tp-tour-new-price fw-700 d-block" style={{ fontSize: "14px" }}>
-                {flight.departure}
-              </span>
-              <span className="tp-ff-inter fw-400 text-muted d-block" style={{ fontSize: "13px" }}>
-                {flight.from.split(" ")[0]}
-              </span>
-            </div>
-
-            {/* Flight Path Indicator */}
-            <div className="flex-grow-1 px-3 d-flex flex-column align-items-center">
-              <span className="tp-tour-suffix mb-1" style={{ fontSize: "12px" }}>
-                {formatDuration(flight.duration)}
-              </span>
-              <div
-                className="w-100 p-relative d-flex align-items-center justify-content-center"
-                style={{ height: "2px", backgroundColor: "#e2e8f0" }}
-              >
-                <i
-                  className="fa-solid fa-plane p-absolute"
-                  style={{
-                    color: "#ff5e14",
-                    fontSize: "12px",
-                    backgroundColor: "#fff",
-                    padding: "0 4px",
-                  }}
-                ></i>
-              </div>
-            </div>
-
-            {/* Arrival */}
-            <div className="text-end">
-              <span className="tp-tour-new-price fw-700 d-block" style={{ fontSize: "14px" }}>
-                {flight.arrival}
-              </span>
-              <span className="tp-ff-inter fw-400 text-muted d-block" style={{ fontSize: "13px" }}>
-                {flight.to.split(" ")[0]}
-              </span>
-            </div>
-          </div>
-
-          {/* Info meta badges */}
-          <div className="tp-tour-info mt-15 mb-0 pb-0">
-            <span>
-              <i className="fa-solid fa-plane-departure mr-5"></i>
-              {flight.from.split(" ")[0]}
-            </span>
-            <span>
-              <i className="fa-regular fa-clock mr-5"></i>
-              {formatDuration(flight.duration)}
-            </span>
-            <span>
-              <i className="fa-solid fa-suitcase-rolling mr-5"></i>
-              Cabin + Check-in
-            </span>
-          </div>
+        <div className="flight-price-wrap">
+          <span className="flight-price-amount">{formattedPrice || "Check fare"}</span>
+          {formattedPrice && <span className="flight-price-sub">per passenger</span>}
         </div>
       </div>
-    </div>
+
+      <div className="flight-route-grid">
+        <div>
+          <div className="flight-endpoint-time">{dep.time}</div>
+          <div className="flight-endpoint-code">{fromInfo.code}</div>
+          {fromInfo.city !== fromInfo.code && (
+            <div className="flight-endpoint-city" title={fromInfo.city}>{fromInfo.city}</div>
+          )}
+        </div>
+
+        <div className="flight-track">
+          <span className="flight-duration-text">{formatDuration(flight.duration)}</span>
+          <div className="flight-track-line">
+            <i className="fa-solid fa-plane" aria-hidden="true"></i>
+          </div>
+          <span className={`flight-stops-pill${flight.stops > 0 ? " has-stops" : ""}`}>
+            {stopsLabel}
+          </span>
+        </div>
+
+        <div className="text-end">
+          <div className="flight-endpoint-time">{arr.time}</div>
+          <div className="flight-endpoint-code">{toInfo.code}</div>
+          {toInfo.city !== toInfo.code && (
+            <div className="flight-endpoint-city ms-auto" title={toInfo.city}>{toInfo.city}</div>
+          )}
+        </div>
+      </div>
+
+      <div className="flight-card-footer">
+        <div className="flight-chips">
+          <span className="flight-chip">
+            <i className="fa-solid fa-suitcase-rolling" aria-hidden="true"></i>
+            Cabin + Check-in
+          </span>
+          {flight.aircraft && (
+            <span className="flight-chip">
+              <i className="fa-solid fa-jet-fighter-up" aria-hidden="true"></i>
+              {flight.aircraft}
+            </span>
+          )}
+          {!flight.aircraft && flight.legroom && (
+            <span className="flight-chip">
+              <i className="fa-solid fa-chair" aria-hidden="true"></i>
+              {flight.legroom}
+            </span>
+          )}
+        </div>
+        <div className="tp-tour-btn flex-shrink-0">
+          <a href="/contact" onClick={handleBook} className="tp-btn-sm flight-book-btn fw-500 tp-ff-inter">
+            Book flight
+          </a>
+        </div>
+      </div>
+    </article>
   );
 };
 
 export default FlightCard;
-

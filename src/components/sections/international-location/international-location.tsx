@@ -25,7 +25,7 @@ export interface InternationalLocationSettings {
 
 export const InternationalLocation: React.FC<InternationalLocationSettings> = ({
   location = "Paris",
-  maxCards = 8,
+  maxCards = 20,
   layout = "swiper",
   title,
   subtitle = "Trending International Destinations",

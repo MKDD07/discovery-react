@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ChIJ5cLMMJ_7j0cRNw7SwdMQsCA",
+    "name": "Chapel Bridge",
+    "address": "Kapellbrücke, 6002 Luzern, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLf2fnaffLuokzWaYQpnqhLFzycJVN5IO1IQ3i2_63DEbjsjB10YdxBFTxB7k5VTM0Rd1y8LKogv4I-x9UR5EKZnc2B60NtuLBbNQUvjL7P9sq5lZRydDoJnMWltZQVBeJnNjha2=w1000-h1000-c-n",
+    "category": "Bridge",
+    "rating": 4.7
+  },
+  {
+    "id": "ChIJw2XdrluajkcRB4NcFVlCmSI",
+    "name": "Chillon Castle",
+    "address": "Av. de Chillon 21, 1820 Veytaux, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcgEdkK0MTSiFwFmXa9RK5yiEGNyomgkU-qRu0uV5NCmGtyWtE98JFbH2dfxOcJkvXyrjHVB1dbIme4Z2ZHPaLyGQqm5mOzuNE_44LAdIcUFkhwTjZYcMjusObL042oQHB4IFmY0g=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.7
+  },
+  {
+    "id": "ChIJM_eXL-t2hUcRc8LAG6NAEQQ",
+    "name": "Swiss Alps",
+    "address": "6780 Airolo, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcL098t9oyhbIYPkxPiCTOpOHp_2SR4JPj6WPMFDxK9d_swoFtCIrerm6UaMJ4mKeI4BMPT4FSyH_9Hx_n4VU2Fs4Bue7PIsuiCvdmb3-htQ4ShPJGN-fYH8UqjNYgeQBQWxFnc=w1000-h1000-c-n",
+    "category": "Mountain range",
+    "rating": 4.8
+  },
+  {
+    "id": "ChIJYS9yiuhxhUcRBtBaZUUD3LY",
+    "name": "Teufelsbrücke",
+    "address": "Gotthardstrasse, 6490 Andermatt, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcbCJWiihWZXT3LLsq88m81kpcbQhGqdtAm8WNIwm6S6P7VN4bujebNKI5bCPnqkk-bfN5pCsmb3ohtJUp1X23DaMCjF_4NM0B9dS16IYT2dl8PF3LXwUAwfaGWLzhLOYL08d2C=w1000-h1000-c-n",
+    "category": "Bridge",
+    "rating": 4.8
+  },
+  {
+    "id": "ChIJ1cnDekx_kEcRJ4mRcPw4XXo",
+    "name": "Rhine Falls",
+    "address": "8212 Neuhausen am Rheinfall, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeo4OJB9MnfSwsf2mtct-ZJgJ2omSd1f1PuQy49RENcilGGOOBIgJNwdf6N7HaWMh-8d4nNjVSuCijY7ev46KvCvjDJqKsCa1gl7ty3fyUlgKxIUF7wN0ItQ6DngaeFDYrbGbXH=w1000-h1000-c-n",
+    "category": "Tourist attraction",
+    "rating": 4.8
+  },
+  {
+    "id": "ChIJRactawcKkEcR-xqkb5ysLMc",
+    "name": "Lindenhof",
+    "address": "8001 Zürich, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdO4UG0YfIXArCEoygg5yMQsS-cw4pkcc7TMopBQ58rfmO6B0lChOjh4cWlupJ5ZlGlFqJk1PJ7qDpo-Hkvnjj-HOwp3Bp6l7t7KuAUOWCUp0xHVkWTS6b6TxQ4yY6Tm6xSlJ1W=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.7
+  },
+  {
+    "id": "ChIJ72l5Hpmgj0cR7tM7ZMIGo1E",
+    "name": "Thrill Walk",
+    "address": "Schilthornbahn AG, Lengwald 301, 3824 Stechelberg, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdGkagBnSwtyQcp2mMXHdxGswtkBUnvVgMSKDZrx6ymWXYBb9rUCbsP6Kww3ZI8ABZuPalAkag8VnXN1_v9qUMmnPEvlPTeCPVUeRFuJ5wsXODwzVe0UzjyozEw1XBHvBu9Gc4S=w1000-h1000-c-n",
+    "category": "Tourist attraction",
+    "rating": 4.8
+  },
+  {
+    "id": "ChIJ2VyJVME5jkcRRrAu5ve6FDI",
+    "name": "Zytglogge",
+    "address": "Bim Zytglogge 1, 3011 Bern, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcxaIC4HHPK6--bFtP77QBTXPQO-udnFut_2SQ2IhdMStdn8n6td3Axlk1zYacHGV1wLqE3948ISNJS20soJ09jnBGeCJwJ7D5XvdlouYW0oyJmDBm-W9IeEfIStD3o0qkU4p6e=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.6
+  },
+  {
+    "id": "ChIJ4QcEhs17hUcRfAdS9yQlakQ",
+    "name": "Goldfinger-Kurve",
+    "address": "19, 6491 Realp, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdqhc7ddanrzNc0QJ0r0Eauhy99_VR90eJcHXr1iF9sb74kUoN-AAaqnljbwU-vFRkoMYrPfWX2PvkLhD7zJo47OduTQTJt76iKH6oF8T_clp_BWjyER1boPZg238vbYfryA1XJGUqWkwA=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.8
+  },
+  {
+    "id": "ChIJ1eUsRQ13hUcRBakirjTqRrE",
+    "name": "Adler Denkmal",
+    "address": "6780 Airolo, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfSEK1_teaPzoynrLP3S2FdS7868wrRCyTNOOWk3okX-p8jCBuL932KpceNj1wjKzjXR06qgIN4BhVJfgt-O0WIpsiEZHCO1qi2v7VOjUPfCQ8tZDyKDQ15FhZ0f4WMRRCJePs=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.8
+  },
+  {
+    "id": "ChIJU-KeMrWhj0cRtAJrSzoR2TM",
+    "name": "Staubbachfall",
+    "address": "Losisgräbli 419, 3825 Lauterbrunnen, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfBGJgyPJsS1UTgYHqd-FpnYNcoeRYhr_4Diyx3wTNZaFX1srZSrnuN3mFusiAZz7UZux32M2GziSdF1aW4j19DowsZbhk6cRS-bD-9KxeEiZ-R4LyRkJpf4RXbJO0aVKK9DWG7=w1000-h1000-c-n",
+    "category": "Tourist attraction",
+    "rating": 4.6
+  },
+  {
+    "id": "ChIJRzMcQDJ5hUcRv83Xdqc-QOw",
+    "name": "Grand Tour of Switzerland - Foto Spot Furka",
+    "address": "3999 Obergoms VS, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcrFIY6FmcVld4SvW5Mf8G2BN8dKfrwRuYQrz5o9sW1FMB5JPhGr14EKV5VJPQ1NcSxJNMwx4BNAZlfvB5HyBcUXKZ9VWDVmNRpXUwuq-81GaleluDdNtVQVaco6H_H7GCR8mIyX1LB756U=w1000-h1000-c-n",
+    "category": "Tourist attraction",
+    "rating": 4.9
+  },
+  {
+    "id": "ChIJuZ3KYSSSj0cRxgnc6r8Rmm4",
+    "name": "Aussichtspunkt Chälrütirank",
+    "address": "Brünigstrasse, 6078 Lungern, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeBJ9Ag_ALu0xCbrxJ0WAnPyNoeGfyTq6PDuHJeH91NomGirOTImqL-V1JWSBKsrWfbvZMOvnwHnlZsGQRKGZczX7ChTadf8CG08Bxfm4wCEP5Y2hVbQAaV9si_TC2Z4zVTvvAQ=w1000-h1000-c-n",
+    "category": "Tourist attraction",
+    "rating": 4.7
+  },
+  {
+    "id": "ChIJF8pGP5mkj0cR7nK_pJng0Aw",
+    "name": "Yash Chopra Statue",
+    "address": "Höheweg 71, 3800 Interlaken, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeDR1Yh0bXm4ZtzDNozTXUBMw_OdRkqCb1QbEKStPLXmYFMwLnRMLaoqENH9UFZzDsz1m-KybiLLDgqA4nWvNrfriqwSs1yMNY8Fq1ihBPdqkVSUVuq_gUyVQg0nLgOnpBbOZeikw=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.5
+  },
+  {
+    "id": "ChIJwzjb9qFxhUcRn3fTycpIcY8",
+    "name": "Burgruine",
+    "address": "Gotthardstrasse 23, 6493 Hospental, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcKRgquyqZQIaJxPiJ_hkaFd0Ju3OtabfEtUVZSBS9d9B-wuTP6ldHiHW-vGXPC53rDO8CoocRHtb1sKgRY8aOU4IkrUfFf9mX5FNwtgyoqqaZh75t_LvrHG8llpa_J9bREuyH3hVEYrUQ=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.9
+  },
+  {
+    "id": "ChIJ3-2wRABxhUcR85qfzeEN_-M",
+    "name": "Wachthaus Bäzberg",
+    "address": "6490 Andermatt, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdmcp7nRiWW_ZClFRfhlpDHlazHqVt47_5hUZQ70Yhu6qXys3DrIEYK1aeLAwmZCh6NfC8smQdlr8hQFjKyekkgG5f3gCU1u3B7x31J9T4xERqjV56-m_hVRNvbpNhUORjZ_wsIROM3I7s=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 3
+  },
+  {
+    "id": "ChIJ4QJabf51hUcRD4MYkjTRGwA",
+    "name": "Kittelmann-Kehre",
+    "address": "Motto Bartola-Stüei, 6780 Airolo, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfkjdTQMFzMLTeFiKIBSW0w8d67A5nMFt8PkuBTsSjVnUxHA-jEeVTTxybMIByKYlrOKnmyCBdou-uwhYXpJfzNR7K17WDoaBCUabgEHWRdKnA0_cu6kng9rHDOis_gW53QB2UJfq__fQUA=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.7
+  },
+  {
+    "id": "ChIJxzVrrwV3hUcRaocDJNwQrW4",
+    "name": "General Alexander Wassiljewitsch Suworow 1730-1800 Denkmal",
+    "address": "6780 Airolo, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfHVXYPHXftf8MSH0YetLvnbkOgUQd74h2nyjJ8tkRM3MXWwjgWHREw0dz2gmJ2pXQhFsqIC6htndsVgfpKMNx27QhIHKvfG_SUqT4RDotd2WFNGfnNGeiE2rvX6tok68W_lc33_Q=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.7
+  },
+  {
+    "id": "ChIJBVVccsY1j0cRJBH9gUzfS9Q",
+    "name": "Gorner Gorge",
+    "address": "Gornera, 3920 Zermatt, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcPL6f9n_wMHosGE5i3yWkqT7FejaZkdysZBDBjTHCrdY92Cb5FaYuUgbOsujlvvX4mL8EMqs5XdxsnB7ClwQ80A5vv7x5XBFNv-bii7bm1QkaggYQ90Dc5PLH_anuuNawCEExolw=w1000-h1000-c-n",
+    "category": "Tourist attraction",
+    "rating": 4.5
+  },
+  {
+    "id": "ChIJ_7Cif577j0cRz-sXIiS_XqM",
+    "name": "Museggmauer",
+    "address": "Auf Musegg, 6004 Luzern, Switzerland",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLc9mcB3XKSxKjKfCXsVthiaBhAUnbqz1SRuUFg9cKfOGyWLICvlyBpMM8IBrS0SRngWzLFZUE7OA5TUnbBbWwkSlhFpM0FM7D3EmGR_n7IV90BZMloVogbRZPQW3A0YqAV_HBzJug=w1000-h1000-c-n",
+    "category": "Historical landmark",
+    "rating": 4.6
+  }
+]

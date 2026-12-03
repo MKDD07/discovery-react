@@ -1,4 +1,7 @@
-export interface Env {
+import { searchKeys, serpSearch, type SerpSecrets } from "./server/serp-search";
+import { queryHotelCatalog } from "./server/hotel-catalog";
+export interface Env extends SerpSecrets {
+  PLACES_DB?: any;
   SERP_API_KEY_5?: string;
   PEXELS_API_KEY?: string;
   VITE_PEXELS_API_KEY?: string;
@@ -180,6 +183,22 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (request.method === "GET" && ["/api/destination-places", "/api/destination-hotels"].includes(url.pathname)) {
+      const hotels = url.pathname === "/api/destination-hotels";
+      try {
+        const row = await env.PLACES_DB?.prepare(
+          hotels ? "SELECT hotels_json AS catalog FROM destination_hotels WHERE slug = ?"
+            : "SELECT places_json AS catalog FROM destination_places WHERE slug = ?"
+        ).bind(url.searchParams.get("slug") || "").first();
+        return new Response(row?.catalog || "[]", {
+          status: row ? 200 : 404,
+          headers: { "Content-Type": "application/json" },
+        });
+      } catch {
+        return Response.json({ error: "Destination data unavailable" }, { status: 503 });
+      }
     }
 
     // ── 0. Dynamic Sitemap Index & Sub-Sitemaps ───────────────────────
@@ -1972,6 +1991,12 @@ Output ONLY valid JSON matching this schema:
 
     // ── 7.5. GET /api/hotels — query hotels from D1 (saves SerpAPI quota) ─
     if (url.pathname === "/api/hotels" && request.method === "GET") {
+      if (env.PLACES_DB) {
+        const rows = await env.PLACES_DB.prepare("SELECT slug, hotels_json FROM destination_hotels").all();
+        const catalog = Object.fromEntries(rows.results.map((row: {slug: string; hotels_json: string}) =>
+          [row.slug, JSON.parse(row.hotels_json)]));
+        return Response.json(queryHotelCatalog(catalog, url.searchParams), { headers: corsHeaders });
+      }
       const hotelsDb = env?.HOTELS_DB;
       if (!hotelsDb) {
         return new Response(JSON.stringify({ error: "HOTELS_DB binding not found" }), {
@@ -2085,74 +2110,7 @@ Output ONLY valid JSON matching this schema:
     }
 
     // ── 7. Intercept /api/serp requests ────────────────────────────────
-    if (url.pathname.startsWith("/api/serp")) {
-      const searchParams = new URLSearchParams(url.search);
-
-      const clientKey = searchParams.get("api_key");
-      searchParams.delete("slot");
-      searchParams.delete("api_key");
-
-      const DEFAULT_KEY = "7f83c49c4ab7a773e871e42237fd4775f124a8abb77e148899d0bbad6d307d69";
-
-      // Use SERP_API_KEY_5 as primary key, fall back to DEFAULT_KEY
-      const rawKeys = [
-        env?.SERP_API_KEY_5,
-        clientKey,
-        DEFAULT_KEY,
-      ];
-
-      // Deduplicate and filter out empty keys
-      const keysToTry: string[] = [];
-      for (const k of rawKeys) {
-        if (k && k.trim() && !keysToTry.includes(k.trim())) {
-          keysToTry.push(k.trim());
-        }
-      }
-
-      let lastStatus = 502;
-      let lastErrorText = "All SerpApi keys exhausted or failed";
-
-      // Try each key in sequence: if exhausted/fails, use next
-      for (let i = 0; i < keysToTry.length; i++) {
-        const apiKey = keysToTry[i];
-        searchParams.set("api_key", apiKey);
-        const targetUrl = `https://serpapi.com/search.json?${searchParams.toString()}`;
-
-        try {
-          const response = await fetch(targetUrl, {
-            method: "GET",
-            headers: {
-              Accept: "application/json",
-              "User-Agent": "Discovery-Convoy-Cloudflare-Worker/1.0",
-            },
-          });
-
-          if (response.ok) {
-            const data = await response.text();
-            return new Response(data, {
-              status: 200,
-              headers: {
-                "Content-Type": "application/json",
-                "Access-Control-Allow-Origin": "*",
-                "Cache-Control": "public, max-age=1800",
-              },
-            });
-          }
-
-          lastStatus = response.status;
-          lastErrorText = await response.text();
-          console.warn(`SerpApi key #${i + 1} exhausted/failed with status ${response.status}. Trying next key...`);
-        } catch (err: any) {
-          lastErrorText = err.message || "Failed to fetch from SerpApi";
-          console.warn(`SerpApi key #${i + 1} error:`, err);
-        }
-      }
-
-      return new Response(lastErrorText, {
-        status: lastStatus,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-      });
-    }
+    if (url.pathname === "/api/serp") return serpSearch(url.searchParams, searchKeys(env));
 
     // ── 8. Intercept /api/pexels requests (Edge Cached & 429 Protected) ──
     if (url.pathname.startsWith("/api/pexels")) {

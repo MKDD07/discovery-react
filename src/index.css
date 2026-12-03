@@ -1654,14 +1654,19 @@ input[type=color] {
 /*  2.10 Section Title
 /*----------------------------------------*/
 .tp-section-subtitle {
-  font-weight: 600;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--tp-theme-1);
-  border: 1px solid rgba(253, 70, 33, 0.1);
-  border-radius: 23px;
+  color: #365c0a;
+  background: #eef7e3;
+  border: 1px solid #d5ebc0;
+  border-radius: 999px;
   line-height: 1;
-  padding: 7px 16px;
+  padding: 7px 14px;
 }
 .tp-section-title {
   line-height: 1;
@@ -15703,9 +15708,9 @@ td.today.active.start-date.active.end-date.available {
 
 .tp-tour-slider-arrow-box {
   position: absolute;
-  top: 50%;
-  left: -20px;
-  right: -20px;
+  top: 145px;
+  left: -22px;
+  right: -22px;
   transform: translateY(-50%);
   z-index: 10;
   pointer-events: none;

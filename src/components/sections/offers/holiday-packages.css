@@ -1,0 +1,163 @@
+.holiday-packages-area {
+  padding: 56px 0;
+  background: #fff;
+}
+
+.holiday-packages-area .tp-tour-slider-arrow-box {
+  top: calc(50% - 16px);
+  left: -22px;
+  right: -22px;
+}
+
+.holiday-pkg-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 235px;
+  display: flex;
+  align-items: stretch;
+  background: rgb(var(--pkg-rgb, 11, 44, 50));
+  box-shadow: 0 12px 30px rgba(11, 44, 50, 0.14);
+}
+
+.holiday-pkg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.holiday-pkg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pkg-rgb, 11, 44, 50), 0.08) 0%,
+    rgba(var(--pkg-rgb, 11, 44, 50), 0.45) 40%,
+    rgba(var(--pkg-rgb, 11, 44, 50), 0.92) 64%,
+    rgba(var(--pkg-rgb, 11, 44, 50), 0.98) 100%
+  );
+  z-index: 1;
+}
+
+.holiday-pkg-tagline {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.78rem;
+  font-weight: 500;
+  max-width: 44%;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.holiday-pkg-content {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  width: 56%;
+  padding: 20px 22px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.holiday-pkg-kicker {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+.holiday-pkg-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.holiday-pkg-country {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #b7e234;
+  line-height: 1;
+}
+
+.holiday-pkg-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: #fff;
+  text-align: right;
+}
+
+.holiday-pkg-duration {
+  text-align: right;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 6px;
+}
+
+.holiday-pkg-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.holiday-pkg-from {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.holiday-pkg-price {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.15;
+}
+
+.holiday-pkg-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f5e41d;
+  color: #10241b !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.holiday-pkg-cta:hover {
+  background: #ffe92e;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 575.98px) {
+  .holiday-pkg-content {
+    width: 68%;
+    padding: 16px;
+  }
+  .holiday-pkg-tagline {
+    display: none;
+  }
+}

@@ -1,0 +1,225 @@
+.tp-tour-swiper {
+  padding-bottom: 34px;
+}
+
+.tp-tour-swiper .swiper-pagination {
+  bottom: 6px;
+}
+
+.tp-tour-swiper .hotel-card-compact,
+.row.g-4 .hotel-card-compact {
+  margin-bottom: 0 !important;
+}
+
+.tp-tour-swiper .swiper-slide > div {
+  height: 100%;
+}
+
+.tp-tour-item.hotel-card-compact {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #edf1ee;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(16, 40, 30, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tp-tour-item.hotel-card-compact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(16, 40, 30, 0.11);
+}
+
+.tp-tour-item.hotel-card-compact .tp-tour-thumb,
+.tp-tour-item.hotel-card-compact .tp-tour-thumb .image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.tp-tour-item.hotel-card-compact .tp-tour-thumb .image img {
+  max-width: 100% !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-card-compact .hotel-hover-img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.hotel-card-compact .hotel-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #e7f0eb 0%, #d5e5dc 100%);
+  color: #2b5442;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hotel-card-compact .hotel-thumb-fallback i {
+  font-size: 1.5rem;
+  opacity: 0.75;
+}
+
+.hotel-card-compact .hotel-rating-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  color: #173c2c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.hotel-card-compact .hotel-rating-badge i {
+  color: #f59e0b;
+  font-size: 0.72rem;
+}
+
+.hotel-card-compact .tp-tour-wishlist {
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.hotel-card-compact .tp-tour-wishlist.is-saved {
+  background: #fff;
+  color: #e52700;
+}
+
+.tp-tour-item.hotel-card-compact .tp-tour-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 14px;
+}
+
+.hotel-card-compact .tp-tour-title {
+  margin-bottom: 8px;
+}
+
+.hotel-card-compact .tp-tour-title a {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #10241b;
+}
+
+.hotel-card-compact .hotel-meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #566359;
+  margin-bottom: 8px;
+}
+
+.hotel-card-compact .hotel-meta-line i {
+  color: #84c418;
+}
+
+.hotel-card-compact .hotel-meta-dot {
+  opacity: 0.5;
+}
+
+.hotel-card-compact .hotel-reviews-line {
+  font-size: 0.76rem;
+  color: #6b786e;
+  margin-bottom: 8px;
+}
+
+.hotel-card-compact .hotel-address-line {
+  font-size: 0.77rem;
+  line-height: 1.35;
+  color: #5d6a60;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.hotel-card-compact .hotel-amenities-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.hotel-card-compact .hotel-amenity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.71rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f3f7f4;
+  color: #2f4b3c;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.hotel-card-compact .hotel-amenity-chip i {
+  color: #5b8c0e;
+  font-size: 0.68rem;
+}
+
+.hotel-card-compact .tp-tour-footer {
+  margin-top: auto;
+  min-height: 44px;
+  padding-top: 10px;
+  border-top: 1px solid #eef2ef;
+}
+
+.hotel-card-compact .hotel-price-note {
+  display: block;
+  font-size: 0.73rem;
+  color: #566359;
+}
+
+.hotel-card-compact .hotel-night-price {
+  font-size: 1.1rem;
+  color: #173c2c;
+}
+
+.hotel-card-compact .tp-tour-btn .tp-btn-sm {
+  display: inline-block;
+  text-align: center;
+}

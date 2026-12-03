@@ -3,11 +3,25 @@ import Header from "../components/sections/header/Header";
 import Footer from "../components/sections/footer/Footer";
 import HeroCollection from "../components/sections/hero-collection/hero-collection";
 import HotelOffersSection from "../components/sections/offers/hotel-offers";
+import FlightSection from "../components/sections/flights/flight-section";
 import CategoryCity from "../components/sections/category-city/category-city";
+import DestinationPlaces from "../components/sections/destination-places";
 import OfferBannerArea from "../components/sections/offer-banner-area/offer-banner-area";
 import CollectionFaq from "../components/sections/collection-faq/collection-faq";
 import SEO from "../components/snippets/seo/SEO";
 import { Globe } from "lucide-react";
+import { searchHome } from "../services/serpApi";
+
+const arrivalAirports: Record<string, [string, string, "domestic" | "international"]> = {
+  goa: ["GOI", "Goa (Dabolim)", "domestic"], "kashmir-ladakh": ["SXR", "Srinagar", "domestic"],
+  rajasthan: ["JAI", "Jaipur", "domestic"], kerala: ["COK", "Kochi", "domestic"],
+  "manali-himachal": ["KUU", "Kullu", "domestic"], dubai: ["DXB", "Dubai", "international"],
+  maldives: ["MLE", "Malé", "international"], bali: ["DPS", "Denpasar", "international"],
+  thailand: ["BKK", "Bangkok", "international"], vietnam: ["HAN", "Hanoi", "international"],
+  switzerland: ["ZRH", "Zurich", "international"], singapore: ["SIN", "Singapore", "international"],
+  turkey: ["NAV", "Nevşehir", "international"], japan: ["HND", "Tokyo (Haneda)", "international"],
+  "greece-santorini": ["JTR", "Santorini", "international"],
+};
 
 interface LocationDbItem {
   id?: number;
@@ -47,6 +61,10 @@ export const CityDetailsPage: React.FC<CityDetailsPageProps> = ({
 }) => {
   const [dbLocation, setDbLocation] = useState<LocationDbItem | null>(null);
   const [loadingDb, setLoadingDb] = useState(true);
+  const [serpGuide, setSerpGuide] = useState<{
+    summary: string;
+    sections: Array<{ title: string; body: string }>;
+  } | null>(null);
 
   const effectiveSlug = (
     slug ||
@@ -86,6 +104,56 @@ export const CityDetailsPage: React.FC<CityDetailsPageProps> = ({
     };
   }, [effectiveSlug, location]);
 
+  // Enrich destination guide from SerpApi when D1 content is missing
+  useEffect(() => {
+    let mounted = true;
+    const targetName = dbLocation?.name || location;
+    if (dbLocation?.destination_content) return;
+
+    searchHome(`${targetName} travel guide best time to visit things to do`, "in", "en")
+      .then((data) => {
+        if (!mounted || !data || data.error || data.offline) return;
+        const summary =
+          data.knowledge_graph?.description ||
+          data.answer_box?.snippet ||
+          data.answer_box?.answer ||
+          data.organic_results?.[0]?.snippet ||
+          "";
+
+        const sections: Array<{ title: string; body: string }> = [];
+        const qa = Array.isArray(data.related_questions) ? data.related_questions.slice(0, 4) : [];
+        if (qa.length > 0) {
+          sections.push({
+            title: `Traveler Questions about ${targetName}`,
+            body: qa
+              .map((item: any) => (item?.question && item?.snippet ? `- **${item.question}** ${item.snippet}` : ""))
+              .filter(Boolean)
+              .join("\n"),
+          });
+        }
+
+        const highlights = Array.isArray(data.organic_results) ? data.organic_results.slice(0, 4) : [];
+        if (highlights.length > 0) {
+          sections.push({
+            title: `Top Highlights & Guides`,
+            body: highlights
+              .map((r: any) => (r?.title && r?.snippet ? `- **${r.title}:** ${r.snippet}` : ""))
+              .filter(Boolean)
+              .join("\n"),
+          });
+        }
+
+        if (summary || sections.length > 0) {
+          setSerpGuide({ summary, sections });
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      mounted = false;
+    };
+  }, [dbLocation?.name, dbLocation?.destination_content, location]);
+
   const destinationName = dbLocation?.name || location;
   const pexelsQuery =
     dbLocation?.pexels_query || query || `${destinationName} landscape travel scenery`;
@@ -93,6 +161,7 @@ export const CityDetailsPage: React.FC<CityDetailsPageProps> = ({
     dbLocation?.heading || `Discover the Extraordinary Wonders of ${destinationName}`;
   const shortDescription =
     dbLocation?.short_description ||
+    serpGuide?.summary ||
     `Experience world-class luxury stays, majestic landscapes, authentic culture, and curated travel experiences in ${destinationName}.`;
   const seoTitle =
     dbLocation?.seo_title ||
@@ -116,7 +185,9 @@ export const CityDetailsPage: React.FC<CityDetailsPageProps> = ({
       .filter((s) => s.title.length > 0 || s.body.length > 0);
   };
 
-  const parsedSections = parseMarkdownSections(dbLocation?.destination_content);
+  const dbSections = parseMarkdownSections(dbLocation?.destination_content);
+  const parsedSections = dbSections.length > 0 ? dbSections : (serpGuide?.sections || []);
+  const airport = arrivalAirports[effectiveSlug];
 
   return (
     <>
@@ -196,6 +267,12 @@ export const CityDetailsPage: React.FC<CityDetailsPageProps> = ({
 
         {/* 1. Hero Collection Banner (Image / Video Background with live Pexels) */}
         <HeroCollection cityName={destinationName} query={pexelsQuery} />
+        {airport && <FlightSection key={"flights-" + effectiveSlug} destinationFares type={airport[2]}
+          title={"Flights to " + airport[1]} subtitle="One-way fares from India"
+          routes={[["DEL", "Delhi"], ["BOM", "Mumbai"]].map(([from, city]) => ({
+            id: from + "-" + airport[0], from, to: airport[0], label: city + " to " + airport[1],
+          }))} />}
+        <CategoryCity key={effectiveSlug} slug={effectiveSlug} location={destinationName} />
 
         {/* 3. Hotel Offers Section */}
         <div id="hotel-offers-section" className="pt-20">
@@ -203,7 +280,7 @@ export const CityDetailsPage: React.FC<CityDetailsPageProps> = ({
         </div>
 
         {/* 4. Category City Section with SerpApi live packages */}
-        <CategoryCity location={destinationName} />
+        <DestinationPlaces key={effectiveSlug + "-places"} slug={effectiveSlug} destination={destinationName} />
 
         {/* 5. Offer Banner Area with Pexels */}
         <OfferBannerArea location={destinationName} query={pexelsQuery} />

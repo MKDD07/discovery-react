@@ -4,6 +4,7 @@ import HeroBanner from "./components/sections/hero/hero-banner";
 import BookingForm, { BookingTab } from "./components/sections/booking-form/booking-form";
 import { CircularPexelsLocationSelection } from "./components/sections/location-selection/circular-pexels-location";
 import AboutArea from "./components/sections/about-area/about-area";
+import HolidayPackagesSection from "./components/sections/offers/holiday-packages";
 import HotelOffersSection from "./components/sections/offers/hotel-offers";
 import FlightOffersSection from "./components/sections/offers/flight-offers";
 import InternationalOffersSection from "./components/sections/offers/international-offers";
@@ -16,7 +17,6 @@ import BrandsArea from "./components/sections/brands-area/brands-area";
 import HeroAreaVertical from "./components/sections/hero-area-vertical/hero-area-vertical";
 import FlightSection from "./components/sections/flights/flight-section";
 import DomesticLocation from "./components/sections/domestic-location/domestic-location";
-import InternationalLocation from "./components/sections/international-location/international-location";
 import ServiceArea from "./components/sections/service-area/service-area";
 import Footer from "./components/sections/footer/Footer";
 import CityDetailsPage from "./pages/city-details";
@@ -71,13 +71,14 @@ function App() {
       const price = searchParams.get("price") || undefined;
       const mrp = searchParams.get("mrp") ? Number(searchParams.get("mrp")) : undefined;
       const loc = searchParams.get("loc") || tourName;
+      const token = searchParams.get("token") || undefined;
       const historyState = window.history.state?.hotel;
       setSelectedTour({
         name: tourName,
         location: loc,
         price,
         originalPrice: mrp,
-        initialHotel: historyState,
+        initialHotel: token ? { ...(historyState || {}), property_token: token } : historyState,
       });
     } else if (path === "/destinations" || path === "/locations") {
       setCurrentPage("destinations");
@@ -126,13 +127,14 @@ function App() {
         const price = searchParams.get("price") || undefined;
         const mrp = searchParams.get("mrp") ? Number(searchParams.get("mrp")) : undefined;
         const loc = searchParams.get("loc") || tourName;
+        const token = searchParams.get("token") || undefined;
         const historyState = window.history.state?.hotel;
         setSelectedTour({
           name: tourName,
           location: loc,
           price,
           originalPrice: mrp,
-          initialHotel: historyState,
+          initialHotel: token ? { ...(historyState || {}), property_token: token } : historyState,
         });
         setSelectedDestination(null);
         setCurrentPage(null);
@@ -412,20 +414,21 @@ function App() {
 <DomesticLocation
   location="India"
   layout="swiper"
-  subtitle="Trending Domestic Destinations"
-  title="Explore India"
+  subtitle="Domestic stays"
+  title="Hotels across India"
   iconClass="fa-solid fa-fire"
-  showBtn={true}
-  btnText="View All Domestic"
-  btnHref="/domestic"
-  maxCards={8}
+  maxCards={20}
   tabs={[
     { id: "India", label: "India", icon: "fa-solid fa-earth-asia" },
-    { id: "Delhi", label: "Delhi", icon: "fa-solid fa-monument" },
-    { id: "Mumbai", label: "Mumbai", icon: "fa-solid fa-city" },
+    { id: "Goa", label: "Goa" },
+    { id: "Rajasthan", label: "Rajasthan" },
+    { id: "Kerala", label: "Kerala" },
+    { id: "Kashmir-Ladakh", label: "Kashmir & Ladakh" },
+    { id: "Manali-Himachal", label: "Himachal" },
   ]}
 />
         <AboutArea />
+        <HolidayPackagesSection />
         <FlightOffersSection />
 
 {/* ================= Domestic Flights Section ================= */}
@@ -445,27 +448,23 @@ function App() {
 
 {/* ================= International Offers Section ================= */}
 <InternationalOffersSection />
-
-{/* ================= International Packages ================= */}
-
-<InternationalLocation
-  location="Asia"
-  layout="swiper"
-  subtitle="Trending International Destinations"
-  title="Explore International"
-  iconClass="fa-solid fa-globe"
-  showBtn={true}
-  btnText="View All International"
-  btnHref="/international"
-  maxCards={8}
-  tabs={[
-    { id: "Asia", label: "Asia", icon: "fa-solid fa-earth-asia" },
-    { id: "Europe", label: "Europe", icon: "fa-solid fa-landmark" },
-    { id: "Middle East", label: "Middle East", icon: "fa-solid fa-mosque" },
-    { id: "Americas", label: "Americas", icon: "fa-solid fa-globe-americas" }
-  ]}
-/>
-
+        <DomesticLocation
+          region="international"
+          location="International"
+          layout="swiper"
+          subtitle="International stays"
+          title="Hotels around the world"
+          iconClass="fa-solid fa-globe"
+          maxCards={20}
+          tabs={[
+            { id: "International", label: "All" },
+            { id: "Dubai", label: "Dubai" },
+            { id: "Maldives", label: "Maldives" },
+            { id: "Bali", label: "Bali" },
+            { id: "Japan", label: "Japan" },
+            { id: "Singapore", label: "Singapore" },
+          ]}
+        />
 {/* ================= International Flight Offers Section ================= */}
 <InternationalFlightOffersSection />
 

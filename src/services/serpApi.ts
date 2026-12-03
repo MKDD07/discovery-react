@@ -19,10 +19,18 @@ export interface SerpFlightResult {
   arrival: string;
   from: string;
   to: string;
+  fromCode?: string;
+  toCode?: string;
+  flightNumber?: string;
+  aircraft?: string;
+  travelClass?: string;
+  legroom?: string;
+  layoverText?: string;
 }
 
 export interface SerpHotelResult {
   place_id?: string;
+  property_token?: string;
   name: string;
   rating: number;
   reviews: number;
@@ -60,42 +68,55 @@ export interface SerpHotelDetail extends SerpHotelResult {
   cancellation?: string;
 }
 
-// Local fallback / dev key (can be supplied via VITE_SERP_API_KEY or default for local dev)
-const LOCAL_SERP_KEY =
-  (import.meta as any).env?.VITE_SERP_API_KEY ||
-  (import.meta as any).env?.VITE_SERP_API_KEY_1 ||
-  "7f83c49c4ab7a773e871e42237fd4775f124a8abb77e148899d0bbad6d307d69";
+const serpCache = new Map<string, Promise<any>>();
+let serpCooldownUntil = 0;
 
 async function fetchSerp(params: Record<string, string>): Promise<any> {
   // Strip slot from params before building query; worker reads it but SerpApi doesn't need it
   const { slot, ...serpParams } = params as Record<string, string>;
   const query = new URLSearchParams(serpParams);
+  const cacheKey = query.toString();
 
   // Only include slot if present
   if (slot) query.set("slot", slot);
 
-  try {
-    // /api/serp routes through:
-    //   - Vite dev server proxy (vite.config.ts) while running locally
-    //   - Cloudflare Worker (src/worker.ts) on discovery.mkmkataria07.workers.dev
-    const res = await fetch(`/api/serp?${query.toString()}`, {
-      signal: AbortSignal.timeout(10000), // 10 second timeout
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      if (!data?.error) return data;
-      console.warn("SerpApi error response:", data.error);
-    } else {
-      console.warn(`/api/serp returned ${res.status}. Using fallback data.`);
-    }
-  } catch (err) {
-    console.warn("SerpApi fetch failed:", err);
+  if (Date.now() < serpCooldownUntil) {
+    return generateFallbackData(params);
   }
 
-  // Graceful fallback — UI is never blank
-  console.info("SerpAPI using offline dataset for:", params.q || params.departure_id);
-  return generateFallbackData(params);
+  const cached = serpCache.get(cacheKey);
+  if (cached) return cached;
+
+  const req = (async () => {
+    try {
+      // /api/serp routes through:
+      //   - Vite dev server proxy (vite.config.ts) while running locally
+      //   - Cloudflare Worker (src/worker.ts) on discovery.mkmkataria07.workers.dev
+      const res = await fetch(`/api/serp?${query.toString()}`, {
+        signal: AbortSignal.timeout(10000), // 10 second timeout
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (!data?.error) return data;
+        console.warn("SerpApi error response:", data.error);
+      } else {
+        if (res.status === 429) {
+          serpCooldownUntil = Date.now() + 60_000;
+        }
+        console.warn(`/api/serp returned ${res.status}. Using fallback data.`);
+      }
+    } catch (err) {
+      console.warn("SerpApi fetch failed:", err);
+    }
+
+    // Graceful fallback — UI is never blank
+    console.info("SerpAPI using offline dataset for:", params.q || params.departure_id);
+    return generateFallbackData(params);
+  })();
+
+  serpCache.set(cacheKey, req);
+  return req;
 }
 
 function generateFallbackData(params: Record<string, string>): any {
@@ -106,6 +127,7 @@ function generateFallbackData(params: Record<string, string>): any {
     const from = params.departure_id || "DEL";
     const to = params.arrival_id || "BOM";
     return {
+      offline: true,
       best_flights: [
         {
           price: 3850,
@@ -131,42 +153,10 @@ function generateFallbackData(params: Record<string, string>): any {
     };
   }
 
-  // Google Hotels fallback
+  // Google Hotels offline fallback (no fake hotels or fallback images)
   return {
-    properties: [
-      {
-        name: `Luxury Heritage Resort & Spa, ${q}`,
-        overall_rating: 4.8,
-        reviews: 248,
-        rate_per_night: { extracted_lowest: 7499 },
-        link: "https://www.google.com/travel/hotels",
-        images: [{ original_image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" }]
-      },
-      {
-        name: `The Grand Palace Hotel, ${q}`,
-        overall_rating: 4.7,
-        reviews: 189,
-        rate_per_night: { extracted_lowest: 8999 },
-        link: "https://www.google.com/travel/hotels",
-        images: [{ original_image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80" }]
-      },
-      {
-        name: `Nature Vista Eco Resort, ${q}`,
-        overall_rating: 4.9,
-        reviews: 312,
-        rate_per_night: { extracted_lowest: 6499 },
-        link: "https://www.google.com/travel/hotels",
-        images: [{ original_image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" }]
-      },
-      {
-        name: `Royal View Suites & Retreat, ${q}`,
-        overall_rating: 4.6,
-        reviews: 145,
-        rate_per_night: { extracted_lowest: 5799 },
-        link: "https://www.google.com/travel/hotels",
-        images: [{ original_image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=400&q=80" }]
-      }
-    ]
+    offline: true,
+    properties: [],
   };
 }
 
@@ -377,23 +367,57 @@ export function extractOrganicResults(data: any, max = 4): SerpOrganicResult[] {
   }));
 }
 
+const AIRLINE_CODES: Record<string, string> = {
+  indigo: "6E",
+  "air india": "AI",
+  "air india express": "IX",
+  vistara: "UK",
+  spicejet: "SG",
+  "akasa air": "QP",
+  emirates: "EK",
+  "singapore airlines": "SQ",
+  "qatar airways": "QR",
+  "thai airways": "TG",
+  "british airways": "BA",
+  "air france": "AF",
+  lufthansa: "LH",
+  etihad: "EY",
+};
+
+export function airlineLogoUrl(airline: string, provided?: string): string {
+  if (provided) return provided;
+  const code = AIRLINE_CODES[airline.trim().toLowerCase()];
+  return code ? `https://www.gstatic.com/flights/airline_logos/70px/${code}.png` : "";
+}
+
 export function extractFlights(data: any, max = 8): SerpFlightResult[] {
   const flights = data?.best_flights || data?.other_flights || [];
   if (flights.length > 0) {
     return flights.slice(0, max).map((f: any) => {
       const seg = (f.flights || [])[0] || {};
-      const priceVal = f.price || f.extracted_price || 4850;
+      const lastSegment = f.flights?.[f.flights.length - 1] || seg;
+      const priceVal = f.price ?? f.extracted_price ?? "";
+      const airline = seg.airline || (f.airline_logo && "Airline") || "Air India";
+      const stops = f.layovers?.length || (f.flights?.length > 1 ? f.flights.length - 1 : 0);
+      const layoverVia = (f.layovers || []).map((l: any) => l.id || l.name).filter(Boolean).join(", ");
       return {
-        airline: seg.airline || (f.airline_logo && "Airline") || "Air India",
-        logo: seg.airline_logo || f.airline_logo || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=100&q=80",
+        airline,
+        logo: airlineLogoUrl(airline, seg.airline_logo || f.airline_logo),
         price: typeof priceVal === "number" ? `₹${priceVal.toLocaleString("en-IN")}` : String(priceVal),
-        currency: f.price_insights?.currency || "INR",
+        currency: f.price_insights?.currency || data.search_parameters?.currency || "INR",
         duration: f.total_duration || seg.duration || 140,
-        stops: f.layovers?.length || (f.flights?.length > 1 ? f.flights.length - 1 : 0),
+        stops,
         departure: seg.departure_airport?.time || "07:30 AM",
-        arrival: seg.arrival_airport?.time || "10:15 AM",
+        arrival: lastSegment.arrival_airport?.time || "10:15 AM",
         from: seg.departure_airport?.name || seg.departure_airport?.id || "DEL",
-        to: seg.arrival_airport?.name || seg.arrival_airport?.id || "BOM",
+        to: lastSegment.arrival_airport?.name || lastSegment.arrival_airport?.id || "BOM",
+        fromCode: seg.departure_airport?.id || "",
+        toCode: lastSegment.arrival_airport?.id || "",
+        flightNumber: seg.flight_number || "",
+        aircraft: seg.airplane || "",
+        travelClass: seg.travel_class || "Economy",
+        legroom: seg.legroom || "",
+        layoverText: stops > 0 && layoverVia ? `via ${layoverVia}` : "",
       };
     });
   }
@@ -404,7 +428,7 @@ export function extractFlights(data: any, max = 8): SerpFlightResult[] {
       const selling = 3999 + idx * 850;
       return {
         airline: r.title?.split(" ")[0] || "IndiGo",
-        logo: r.thumbnail || r.pagemap?.cse_image?.[0]?.src || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=100&q=80",
+        logo: r.thumbnail || r.pagemap?.cse_image?.[0]?.src || "",
         price: `₹${selling.toLocaleString("en-IN")}`,
         currency: "INR",
         duration: 130 + idx * 20,
@@ -510,7 +534,7 @@ export function extractHotels(data: any, max = 4): SerpHotelResult[] {
       const allImages = rawImageList.filter(Boolean);
       const thumbnailImg = primaryFeatured || allImages[0] || "";
 
-      let rawPriceNum = 9999;
+      let rawPriceNum = 0;
       if (h.rate_per_night?.extracted_lowest) {
         rawPriceNum = h.rate_per_night.extracted_lowest;
       } else if (h.rate_per_night?.extracted_before_taxes_fees) {
@@ -522,15 +546,13 @@ export function extractHotels(data: any, max = 4): SerpHotelResult[] {
         if (!isNaN(parsed) && parsed > 0) rawPriceNum = parsed;
       }
 
-      const originalPriceNum = Math.round(rawPriceNum * 1.25);
-
       return {
+        property_token: h.property_token || "",
         name: h.name || "",
         rating: h.overall_rating || h.rating || 4.5,
         reviews: h.reviews || 0,
-        price: `₹${rawPriceNum.toLocaleString("en-IN")}`,
+        price: rawPriceNum ? `₹${rawPriceNum.toLocaleString("en-IN")}` : "",
         rawPrice: rawPriceNum,
-        originalPrice: originalPriceNum,
         link: h.link || `https://www.google.com/travel/hotels?q=${encodeURIComponent(h.name || "hotel")}`,
         thumbnail: thumbnailImg,
         images: allImages.length > 0 ? allImages : (thumbnailImg ? [thumbnailImg] : []),
@@ -541,17 +563,14 @@ export function extractHotels(data: any, max = 4): SerpHotelResult[] {
 
   // Fallback to organic results if google_hotels engine didn't return properties
   const results = data?.organic_results || [];
-  return results.slice(0, max).map((r: any, idx: number) => {
+  return results.slice(0, max).map((r: any) => {
     const thumb = r.thumbnail || r.pagemap?.cse_image?.[0]?.src || "";
-    const selling = 8500 + idx * 1500;
-    const mrp = Math.round(selling * 1.25);
     return {
       name: r.title || "Luxury Resort & Spa",
       rating: 4.5,
       reviews: 0,
-      price: `₹${selling.toLocaleString("en-IN")}`,
-      rawPrice: selling,
-      originalPrice: mrp,
+      price: "",
+      rawPrice: 0,
       link: r.link || "#",
       thumbnail: thumb,
       images: thumb ? [thumb] : [],
@@ -565,28 +584,120 @@ export async function searchHotelByName(name: string, location: string) {
   const today = new Date();
   const checkIn = new Date(today.getTime() + 86400000).toISOString().split("T")[0];
   const checkOut = new Date(today.getTime() + 86400000 * 4).toISOString().split("T")[0];
+  const q = location && !name.toLowerCase().includes(location.toLowerCase()) ? `${name} ${location}` : name;
   return fetchSerp({
     engine: "google_hotels",
-    q: `${name} ${location}`,
+    q,
     check_in_date: checkIn,
     check_out_date: checkOut,
     adults: "2",
     currency: "INR",
-    gl: "us",
+    gl: "in",
     hl: "en",
     slot: "1",
   });
 }
 
+export async function searchHotelByPropertyToken(
+  propertyToken: string,
+  name: string,
+  location = "",
+  checkIn?: string,
+  checkOut?: string,
+  adults = 2
+) {
+  const today = new Date();
+  const checkInDate = checkIn || new Date(today.getTime() + 86400000).toISOString().split("T")[0];
+  const checkOutDate = checkOut || new Date(today.getTime() + 86400000 * 4).toISOString().split("T")[0];
+  const q = location && !name.toLowerCase().includes(location.toLowerCase()) ? `${name} ${location}` : name;
+  return fetchSerp({
+    engine: "google_hotels",
+    q,
+    property_token: propertyToken,
+    check_in_date: checkInDate,
+    check_out_date: checkOutDate,
+    adults: String(adults),
+    currency: "INR",
+    gl: "in",
+    hl: "en",
+    slot: "1",
+  });
+}
+
+export async function searchGoogleMapsPhotos(
+  name: string,
+  location: string,
+  placeId?: string
+): Promise<string[]> {
+  try {
+    const q = location && !name.toLowerCase().includes(location.toLowerCase()) ? `${name} ${location}` : name;
+    const placeData = await fetchSerp(
+      placeId
+        ? { engine: "google_maps", place_id: placeId, hl: "en", gl: "in", slot: "1" }
+        : { engine: "google_maps", type: "search", q, hl: "en", gl: "in", slot: "1" }
+    );
+    if (!placeData || placeData.offline || placeData.error) return [];
+
+    const place = placeData.place_results || placeData.local_results?.[0];
+    if (!place) return [];
+
+    const urls: string[] = [];
+    const pushUrl = (raw?: string) => {
+      if (!raw || !raw.startsWith("http")) return;
+      const resized = resizeGoogleImage(raw, 1000);
+      if (resized && !urls.includes(resized)) urls.push(resized);
+    };
+
+    (place.images || []).forEach((img: any) => {
+      pushUrl(typeof img === "string" ? img : img?.original_image || img?.image || img?.thumbnail);
+    });
+    pushUrl(place.thumbnail);
+
+    if (place.data_id) {
+      const photosData = await fetchSerp({
+        engine: "google_maps_photos",
+        data_id: place.data_id,
+        hl: "en",
+        slot: "1",
+      });
+      if (Array.isArray(photosData?.photos)) {
+        photosData.photos.forEach((p: any) => {
+          pushUrl(p?.image || p?.thumbnail);
+        });
+      }
+    }
+
+    return urls;
+  } catch {
+    return [];
+  }
+}
+
+function parseRate(rate: any): number {
+  if (!rate) return 0;
+  if (typeof rate.extracted_lowest === "number" && rate.extracted_lowest > 0) return rate.extracted_lowest;
+  if (typeof rate.extracted_before_taxes_fees === "number" && rate.extracted_before_taxes_fees > 0) {
+    return rate.extracted_before_taxes_fees;
+  }
+  if (typeof rate.lowest === "number" && rate.lowest > 0) return rate.lowest;
+  if (typeof rate.lowest === "string") {
+    const p = parseInt(rate.lowest.replace(/[^0-9]/g, ""), 10);
+    if (!isNaN(p) && p > 0) return p;
+  }
+  return 0;
+}
+
 export function extractHotelDetail(data: any, hotelName: string): SerpHotelDetail | null {
   const properties: any[] = data?.properties || [];
 
-  // Find closest name match first, fall back to first result
+  // Find closest name match first, fall back to first result, or top-level single-property SerpApi response
   const match =
     properties.find((p: any) =>
       p.name?.toLowerCase().includes(hotelName.toLowerCase()) ||
       hotelName.toLowerCase().includes(p.name?.toLowerCase() || "")
-    ) || properties[0];
+    ) ||
+    properties[0] ||
+    (data && (data.name || data.rate_per_night || data.prices || data.featured_prices) ? data : null);
 
   if (!match) return null;
 
@@ -597,7 +708,8 @@ export function extractHotelDetail(data: any, hotelName: string): SerpHotelDetai
   else if (match.featured_image?.thumbnail) primaryFeatured = resizeGoogleImage(match.featured_image.thumbnail);
 
   const rawImages: string[] = primaryFeatured ? [primaryFeatured] : [];
-  (match.images || []).forEach((img: any) => {
+  const imageSources = [...(match.images || []), ...(data?.images || [])];
+  imageSources.forEach((img: any) => {
     const src = typeof img === "string" ? img : (img?.original_image || img?.thumbnail || "");
     const resized = resizeGoogleImage(src);
     if (resized && !rawImages.includes(resized)) rawImages.push(resized);
@@ -606,16 +718,14 @@ export function extractHotelDetail(data: any, hotelName: string): SerpHotelDetai
   if (thumb && !rawImages.includes(thumb)) rawImages.push(thumb);
   const allImages = rawImages.filter(Boolean);
 
-  // Price
-  let rawPriceNum = 9999;
-  const rpn = match.rate_per_night;
-  if (rpn?.extracted_lowest) rawPriceNum = rpn.extracted_lowest;
-  else if (rpn?.extracted_before_taxes_fees) rawPriceNum = rpn.extracted_before_taxes_fees;
-  else if (typeof rpn?.lowest === "number") rawPriceNum = rpn.lowest;
-  else if (typeof rpn?.lowest === "string") {
-    const p = parseInt(rpn.lowest.replace(/[^0-9]/g, ""), 10);
-    if (!isNaN(p) && p > 0) rawPriceNum = p;
-  }
+  // Price (rate_per_night -> featured_prices/prices -> total_rate / 3 nights)
+  const offerRates = [...(match.featured_prices || []), ...(match.prices || [])]
+    .map((p: any) => parseRate(p?.rate_per_night))
+    .filter((n: number) => n > 0);
+  const rawPriceNum =
+    parseRate(match.rate_per_night) ||
+    (offerRates.length > 0 ? Math.min(...offerRates) : 0) ||
+    Math.round(parseRate(match.total_rate) / 3);
 
   // Amenities from SerpApi
   const amenities: string[] = (match.amenities || []).map((a: any) =>
@@ -669,12 +779,13 @@ export function extractHotelDetail(data: any, hotelName: string): SerpHotelDetai
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(match.name || hotelName)}`;
 
   return {
+    property_token: match.property_token || "",
     name: match.name || hotelName,
     rating: match.overall_rating || match.rating || 4.5,
     reviews: match.reviews || 0,
-    price: `₹${rawPriceNum.toLocaleString("en-IN")}`,
+    price: rawPriceNum > 0 ? `₹${rawPriceNum.toLocaleString("en-IN")}` : "",
     rawPrice: rawPriceNum,
-    originalPrice: Math.round(rawPriceNum * 1.25),
+    originalPrice: rawPriceNum > 0 ? Math.round(rawPriceNum * 1.25) : 0,
     link: match.link || mapsUrl,
     thumbnail: allImages[0] || "",
     images: allImages,
@@ -684,9 +795,12 @@ export function extractHotelDetail(data: any, hotelName: string): SerpHotelDetai
     type: match.type || match.hotel_class || "Hotel",
     check_in_time: match.check_in_time || "12:00 PM",
     check_out_time: match.check_out_time || "11:00 AM",
-    address: match.gps_coordinates
-      ? `${match.gps_coordinates.latitude.toFixed(4)}, ${match.gps_coordinates.longitude.toFixed(4)}`
-      : "",
+    address:
+      match.address ||
+      (match.gps_coordinates
+        ? `${match.gps_coordinates.latitude.toFixed(4)}, ${match.gps_coordinates.longitude.toFixed(4)}`
+        : ""),
+    phone: match.phone || "",
     website: match.link || "",
     nearby_places: nearbyPlaces,
     included,

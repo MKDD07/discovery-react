@@ -35,8 +35,18 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation as SwiperNav, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import SerpAPI, { SerpHotelDetail, searchHotelsFromDB, resizeImage } from "../../../services/serpApi";
+import SerpAPI, {
+  SerpHotelDetail,
+  extractHotelDetail,
+  resizeImage,
+  searchGoogleMapsPhotos,
+  searchHotelByName,
+  searchHotelByPropertyToken,
+  searchHotels,
+  searchHotelsFromDB,
+} from "../../../services/serpApi";
 import Button from "../../snippets/button";
+import "./tour-details.css";
 
 interface TourDetailsProps {
   tourName?: string;
@@ -102,14 +112,7 @@ const StarRow: React.FC<{ rating: number; size?: number }> = ({
   </span>
 );
 
-/* ── Curated High-Res Fallback Images ────────────────────────────── */
-const FALLBACK_LUXURY_IMAGES = [
-  "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&auto=format&fit=crop&q=80",
-];
+/* ── Hotel gallery uses real property images only (no generic fallback images) ── */
 
 /* ── Pre-check Image Reachability Fast ────────────────────────────────── */
 function checkImageReachable(url: string, timeoutMs = 3000): Promise<boolean> {
@@ -172,7 +175,7 @@ const TourDetails: React.FC<TourDetailsProps> = ({
   const [loading, setLoading] = useState(true);
   const [activeImg, setActiveImg] = useState(0);
   const [wishlist, setWishlist] = useState(false);
-  const [validImages, setValidImages] = useState<string[]>([]);
+  const [failedImages, setFailedImages] = useState<string[]>([]);
 
   // Gallery Swiper Modal State
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
@@ -211,6 +214,8 @@ const TourDetails: React.FC<TourDetailsProps> = ({
   const [checkOutDate, setCheckOutDate] = useState<string>(defaultCheckOut);
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(0);
+  const [activeToken, setActiveToken] = useState<string>(initialHotel?.property_token || "");
+  const [rooms, setRooms] = useState<number>(1);
   const [isUpdatingPrice, setIsUpdatingPrice] = useState<boolean>(false);
 
   useEffect(() => {
@@ -271,9 +276,9 @@ const TourDetails: React.FC<TourDetailsProps> = ({
       highlights: initialAmenities.slice(0, 4),
     });
 
-    // Enrich from DB — search by name so we get real images/amenities/prices
+    // Enrich from DB + Live Google Hotels API in parallel
     const placeId = initialHotel?.place_id || "";
-    searchHotelsFromDB({ q: tourName, placeId, limit: 1 })
+    const dbPromise = searchHotelsFromDB({ q: tourName, placeId, limit: 1 })
       .then((results) => {
         if (!mounted || results.length === 0) return;
         const h = results[0];
@@ -320,10 +325,93 @@ const TourDetails: React.FC<TourDetailsProps> = ({
       })
       .catch((err) => {
         console.error("DB Hotel fetch failed:", err);
-      })
-      .finally(() => {
-        if (mounted) setLoading(false);
       });
+
+    const applyTokenDetail = (detail: SerpHotelDetail) => {
+      if (!mounted) return;
+      if (detail.property_token) setActiveToken(detail.property_token);
+      setHotel((prev) => ({
+        ...(prev ?? {}),
+        property_token: detail.property_token || prev?.property_token,
+        name: detail.name || prev?.name || tourName,
+        rating: detail.rating || prev?.rating || 4.5,
+        reviews: detail.reviews || prev?.reviews || 0,
+        price: detail.rawPrice > 0 ? detail.price : (prev?.price || ""),
+        rawPrice: detail.rawPrice > 0 ? detail.rawPrice : (prev?.rawPrice || 0),
+        originalPrice: detail.originalPrice || prev?.originalPrice,
+        link: detail.link || prev?.link || "#",
+        thumbnail: detail.thumbnail || prev?.thumbnail || "",
+        images: Array.from(new Set([...(detail.images || []), ...(prev?.images || [])])),
+        gps_coordinates: detail.gps_coordinates || prev?.gps_coordinates,
+        description: detail.description || prev?.description || "",
+        amenities: detail.amenities?.length ? detail.amenities : (prev?.amenities || []),
+        type: detail.type || prev?.type,
+        address: detail.address || prev?.address || "",
+        phone: detail.phone || prev?.phone || "",
+        website: detail.website || prev?.website || "",
+        check_in_time: detail.check_in_time || prev?.check_in_time,
+        check_out_time: detail.check_out_time || prev?.check_out_time,
+        nearby_places: detail.nearby_places?.length ? detail.nearby_places : prev?.nearby_places,
+        included: detail.included?.length ? detail.included : prev?.included,
+        excluded: detail.excluded?.length ? detail.excluded : prev?.excluded,
+        highlights: detail.highlights?.length ? detail.highlights : prev?.highlights,
+        cancellation: detail.cancellation || prev?.cancellation,
+      } as SerpHotelDetail));
+    };
+
+    const seedToken = initialHotel?.property_token || "";
+    if (seedToken) setActiveToken(seedToken);
+
+    const livePromise = (
+      seedToken
+        ? searchHotelByPropertyToken(seedToken, tourName, location, checkInDate, checkOutDate, adults)
+        : searchHotelByName(tourName, location)
+    )
+      .then(async (data) => {
+        if (!mounted || data?.offline) return;
+        const detail = extractHotelDetail(data, tourName);
+        if (!detail) return;
+        applyTokenDetail(detail);
+
+        // If we started from a list search and discovered a property_token, fetch the dedicated property-token API data
+        if (!seedToken && detail.property_token) {
+          const tokenData = await searchHotelByPropertyToken(
+            detail.property_token,
+            tourName,
+            location,
+            checkInDate,
+            checkOutDate,
+            adults
+          );
+          if (!mounted || tokenData?.offline) return;
+          const fullDetail = extractHotelDetail(tokenData, tourName);
+          if (fullDetail) applyTokenDetail(fullDetail);
+        }
+      })
+      .catch(() => {});
+
+    const mapsPhotosPromise = searchGoogleMapsPhotos(
+      tourName,
+      initialHotel?.address || location,
+      placeId || undefined
+    )
+      .then((urls) => {
+        if (!mounted || urls.length === 0) return;
+        setHotel((prev) =>
+          prev
+            ? {
+                ...prev,
+                images: Array.from(new Set([...(prev.images || []), ...urls])),
+                thumbnail: prev.thumbnail || urls[0],
+              }
+            : prev
+        );
+      })
+      .catch(() => {});
+
+    Promise.all([dbPromise, livePromise, mapsPhotosPromise]).finally(() => {
+      if (mounted) setLoading(false);
+    });
 
     return () => {
       mounted = false;
@@ -339,14 +427,14 @@ const TourDetails: React.FC<TourDetailsProps> = ({
     return isDollar ? `$${amount.toLocaleString()}` : `₹${amount.toLocaleString("en-IN")}`;
   };
 
-  // Extract base unit price from cardPrice or hotel data
-  const basePricePerPerson = useMemo(() => {
+  // Extract nightly room rate from live hotel data or cardPrice (0 when unavailable)
+  const nightlyRate = useMemo(() => {
     if (hotel?.rawPrice && hotel.rawPrice > 0) return hotel.rawPrice;
     if (cardPrice) {
       const parsed = parseInt(cardPrice.replace(/[^0-9]/g, ""), 10);
       if (!isNaN(parsed) && parsed > 0) return parsed;
     }
-    return 450;
+    return 0;
   }, [cardPrice, hotel?.rawPrice]);
 
   // Calculate number of nights
@@ -362,85 +450,82 @@ const TourDetails: React.FC<TourDetailsProps> = ({
     }
   }, [checkInDate, checkOutDate]);
 
-  // Real-time calculation with breakdown & GST (18% GST standard in hospitality)
+  // Real-time hospitality calculation: room tariff × nights × rooms + extra guests + Indian GST slab
   const calculation = useMemo(() => {
-    const adultRate = basePricePerPerson;
-    const childRate = Math.round(basePricePerPerson * 0.5); // Children at 50%
-    const perNightSubtotal = adults * adultRate + children * childRate;
-    const staySubtotal = perNightSubtotal * numberOfNights;
-    const discount = Math.round(staySubtotal * 0.1); // 10% instant promo discount
-    const discountedSubtotal = staySubtotal - discount;
-    const gstRate = 0.18; // 18% GST
-    const gstAmount = Math.round(discountedSubtotal * gstRate);
-    const finalTotal = discountedSubtotal + gstAmount;
+    const extraAdults = Math.max(0, adults - rooms * 2);
+    const extraAdultRate = Math.round(nightlyRate * 0.3);
+    const extraChildRate = Math.round(nightlyRate * 0.2);
+    const roomCharge = rooms * nightlyRate * numberOfNights;
+    const extraGuestCharge =
+      (extraAdults * extraAdultRate + children * extraChildRate) * numberOfNights;
+    const subtotal = roomCharge + extraGuestCharge;
+    const gstRate = nightlyRate > 7500 ? 0.18 : 0.12;
+    const gstAmount = Math.round(subtotal * gstRate);
+    const finalTotal = subtotal + gstAmount;
 
     return {
-      adultRate,
-      childRate,
-      staySubtotal,
-      discount,
-      discountedSubtotal,
+      nightlyRate,
+      extraAdults,
+      extraAdultRate,
+      extraChildRate,
+      roomCharge,
+      extraGuestCharge,
+      subtotal,
+      gstRate,
       gstAmount,
       finalTotal,
     };
-  }, [basePricePerPerson, adults, children, numberOfNights]);
+  }, [nightlyRate, rooms, adults, children, numberOfNights]);
 
-  // Simulate quick real-time ajax recalculation effect
-  const handleDateOrGuestChange = () => {
+  // Refresh live Google Hotels rate when check-in / check-out / guest count changes
+  const refreshLiveRate = (nextIn = checkInDate, nextOut = checkOutDate, nextAdults = adults) => {
     setIsUpdatingPrice(true);
-    setTimeout(() => {
-      setIsUpdatingPrice(false);
-    }, 200);
+    const q = location && !tourName.toLowerCase().includes(location.toLowerCase())
+      ? `${tourName} ${location}`
+      : tourName;
+    const req = activeToken
+      ? searchHotelByPropertyToken(activeToken, tourName, location, nextIn, nextOut, nextAdults)
+      : searchHotels({
+          q,
+          check_in: nextIn,
+          check_out: nextOut,
+          adults: nextAdults,
+          currency: "INR",
+        });
+    req
+      .then((data) => {
+        if (data?.offline) return;
+        const detail = extractHotelDetail(data, tourName);
+        if (detail && detail.rawPrice > 0) {
+          setHotel((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  price: detail.price,
+                  rawPrice: detail.rawPrice,
+                  originalPrice: detail.originalPrice,
+                }
+              : prev
+          );
+        }
+      })
+      .catch(() => {})
+      .finally(() => setIsUpdatingPrice(false));
   };
 
-  // Pre-validate and ensure only working images are displayed
-  useEffect(() => {
-    let active = true;
+  const displayPrice =
+    nightlyRate > 0 ? formatPrice(nightlyRate) : (hotel?.price || cardPrice || "");
+  const displayOriginalPrice = cardOriginalPrice || hotel?.originalPrice;
+  const images = useMemo(() => {
     const candidates = Array.from(
       new Set(
-        [
-          ...(hotel?.images || []),
-          hotel?.thumbnail,
-        ].filter((u): u is string => Boolean(u && typeof u === "string" && u.startsWith("http")))
+        [...(hotel?.images || []), hotel?.thumbnail].filter(
+          (u): u is string => Boolean(u && typeof u === "string" && u.startsWith("http"))
+        )
       )
     );
-
-    if (candidates.length === 0) {
-      setValidImages(FALLBACK_LUXURY_IMAGES);
-      return;
-    }
-
-    // Fast pre-flight check on all candidate images
-    Promise.all(
-      candidates.map(async (url) => {
-        const isReachable = await checkImageReachable(url, 3000);
-        return isReachable ? url : null;
-      })
-    ).then((results) => {
-      if (!active) return;
-      const verified = results.filter((u): u is string => Boolean(u));
-      if (verified.length > 0) {
-        setValidImages(verified);
-      } else {
-        setValidImages(FALLBACK_LUXURY_IMAGES);
-      }
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [hotel?.images, hotel?.thumbnail]);
-
-  const displayPrice = cardPrice || hotel?.price || formatPrice(basePricePerPerson);
-  const displayOriginalPrice = cardOriginalPrice || hotel?.originalPrice;
-  const images =
-    validImages.length > 0
-      ? validImages
-      : hotel?.images && hotel.images.length > 0
-      ? hotel.images
-      : hotel?.thumbnail
-      ? [hotel.thumbnail]
-      : FALLBACK_LUXURY_IMAGES;
+    return candidates.filter((u) => !failedImages.includes(u));
+  }, [hotel?.images, hotel?.thumbnail, failedImages]);
 
   const mapsUrl = hotel?.gps_coordinates
     ? `https://www.google.com/maps/search/?api=1&query=${hotel.gps_coordinates.latitude},${hotel.gps_coordinates.longitude}`
@@ -458,56 +543,46 @@ const TourDetails: React.FC<TourDetailsProps> = ({
           {hotel && (
             <div className="tp-tour-details">
               {/* ── Top Header Section ────────────────────────────────── */}
-              <div className="tp-tour-details-top mb-25 pb-20 border-bottom">
-                <div className="row align-items-center">
+              <div className="tp-tour-details-top">
+                <div className="row align-items-end g-3">
                   <div className="col-lg-8">
-                    <div className="d-flex align-items-center gap-2 flex-wrap mb-10">
-                      <span
-                        className="tp-section-subtitle mb-0 text-uppercase fw-600"
-                        style={{ fontSize: "12px", letterSpacing: "0.5px" }}
-                      >
-                        <i className="fa-solid fa-sparkles me-1 text-primary"></i>{" "}
+                    <div className="tp-tour-details-eyebrow">
+                      <span className="tp-section-subtitle mb-0">
+                        <Sparkles size={12} />
                         {hotel.type || "Curated Stay"}
                       </span>
-                      <span className="text-muted small">•</span>
-                      <span className="text-muted small d-inline-flex align-items-center gap-1">
-                        <MapPin size={13} className="text-danger" /> {location}
+                      <span className="tp-tour-details-loc">
+                        <MapPin size={14} /> {hotel.address || location}
                       </span>
                     </div>
 
-                    {/* Small clean title */}
-                    <h2
-                      className="tp-tour-title text-dark mb-10 fw-700"
-                      style={{ fontSize: "clamp(19px, 2.2vw, 24px)", lineHeight: 1.3 }}
-                    >
-                      {hotel.name}
-                    </h2>
+                    <h1 className="tp-tour-details-heading">{hotel.name}</h1>
 
-                    <div className="d-flex align-items-center gap-2 flex-wrap">
-                      <StarRow rating={hotel.rating} size={13} />
-                      <span className="fw-700 text-dark small">
+                    <div className="tp-tour-meta-pills">
+                      <span className="tp-tour-meta-pill is-rating">
+                        <Star size={13} fill="#f59e0b" color="#f59e0b" />
                         {hotel.rating.toFixed(1)}
+                        {hotel.reviews > 0 && (
+                          <span className="fw-normal text-muted">
+                            ({hotel.reviews.toLocaleString("en-IN")} reviews)
+                          </span>
+                        )}
                       </span>
-                      <span className="text-muted small">
-                        ({hotel.reviews} reviews)
-                      </span>
-                      <span className="text-muted small">•</span>
-                      <span className="text-muted small d-inline-flex align-items-center gap-1">
+                      <span className="tp-tour-meta-pill">
                         <Clock size={13} /> {numberOfNights} Nights / {numberOfNights + 1} Days
                       </span>
-                      <span className="text-muted small">•</span>
-                      <span className="text-muted small d-inline-flex align-items-center gap-1">
-                        <Users size={13} /> {adults + children} Guests Selected
+                      <span className="tp-tour-meta-pill">
+                        <Users size={13} /> {rooms} {rooms === 1 ? "Room" : "Rooms"} · {adults + children} Guests
                       </span>
                     </div>
                   </div>
 
                   {/* Actions buttons using theme styles */}
-                  <div className="col-lg-4 mt-3 mt-lg-0 text-lg-end">
+                  <div className="col-lg-4 text-lg-end">
                     <div className="d-inline-flex align-items-center gap-2">
                       <button
                         type="button"
-                        className="tp-btn-sm bg-light text-dark fw-500 tp-ff-inter border shadow-none d-inline-flex align-items-center gap-1"
+                        className="tp-tour-action-pill"
                         onClick={() => {
                           if (navigator.share) {
                             navigator
@@ -522,19 +597,15 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                           }
                         }}
                       >
-                        <Share2 size={13} /> Share
+                        <Share2 size={14} /> Share
                       </button>
                       <button
                         type="button"
-                        className={`tp-btn-sm fw-500 tp-ff-inter shadow-none d-inline-flex align-items-center gap-1 ${
-                          wishlist
-                            ? "bg-danger text-white border-danger"
-                            : "bg-light text-dark border"
-                        }`}
+                        className={`tp-tour-action-pill${wishlist ? " is-saved" : ""}`}
                         onClick={() => setWishlist(!wishlist)}
                       >
                         <Heart
-                          size={13}
+                          size={14}
                           fill={wishlist ? "currentColor" : "none"}
                         />
                         {wishlist ? "Saved" : "Save"}
@@ -546,133 +617,120 @@ const TourDetails: React.FC<TourDetailsProps> = ({
 
               {/* ── Theme Gallery Showcase ────────────────────────────── */}
               {images.length > 0 && (
-                <div className="tp-tour-gallery tp-tour-gallery-premium mb-35">
-                  <div className="row g-3">
-                    <div className={images.length > 1 ? "col-lg-8" : "col-12"}>
-                      <div
-                        className="tp-tour-gallery-stage p-relative cursor-pointer"
-                        onClick={() => {
-                          setModalActiveIndex(activeImg);
-                          setIsGalleryModalOpen(true);
-                        }}
-                      >
-                        <img
-                          src={resizeImage(images[activeImg] || images[0], 1000)}
-                          alt={hotel.name}
-                          key={activeImg}
-                          loading="eager"
-                          fetchPriority="high"
-                          style={{
-                            objectFit: "cover",
-                            width: "100%",
-                            height: "100%",
-                          }}
-                          onError={() => {
-                            setValidImages((prev) => {
-                              const remaining = prev.filter((_, idx) => idx !== activeImg);
-                              return remaining.length > 0 ? remaining : FALLBACK_LUXURY_IMAGES;
-                            });
-                            setActiveImg(0);
-                          }}
-                        />
-                        {images.length > 1 && (
-                          <>
-                            <button
-                              type="button"
-                              className="tp-tour-gallery-btn position-absolute start-0 top-50 translate-middle-y ms-3"
-                              aria-label="Previous image"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveImg((p) =>
-                                  p === 0 ? images.length - 1 : p - 1
-                                );
-                              }}
-                            >
-                              <ChevronLeft size={20} />
-                            </button>
-                            <button
-                              type="button"
-                              className="tp-tour-gallery-btn position-absolute end-0 top-50 translate-middle-y me-3"
-                              aria-label="Next image"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveImg((p) =>
-                                  p === images.length - 1 ? 0 : p + 1
-                                );
-                              }}
-                            >
-                              <ChevronRight size={20} />
-                            </button>
-                          </>
-                        )}
-                        <span className="tp-tour-gallery-counter">
-                          {activeImg + 1} / {images.length}
-                        </span>
-                        <a
-                          href={mapsUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="tp-tour-gallery-map-badge"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <Navigation size={13} style={{ color: "var(--tp-theme-1)" }} /> Map View
-                        </a>
-                      </div>
-                    </div>
-
+                <div
+                  className={`tp-tour-gallery-bento mb-35 count-${Math.min(images.length, 5)}`}
+                >
+                  <div
+                    className="tp-tour-gallery-stage p-relative cursor-pointer"
+                    onClick={() => {
+                      setModalActiveIndex(activeImg);
+                      setIsGalleryModalOpen(true);
+                    }}
+                  >
+                    <img
+                      src={resizeImage(images[activeImg] || images[0], 1000)}
+                      alt={hotel.name}
+                      key={activeImg}
+                      loading="eager"
+                      fetchPriority="high"
+                      onError={() => {
+                        const bad = images[activeImg];
+                        if (bad) setFailedImages((prev) => [...prev, bad]);
+                        setActiveImg(0);
+                      }}
+                    />
                     {images.length > 1 && (
-                      <div className="col-lg-4 d-none d-lg-block">
-                        <div className="row g-3 tp-tour-gallery-thumb-grid">
-                          {images.slice(1, 5).map((img, idx) => {
-                            const realIdx = idx + 1;
-                            const isLast = idx === 3 && images.length > 5;
-                            return (
-                              <div
-                                key={realIdx}
-                                className="col-6"
-                              >
-                                <div
-                                  className={`tp-tour-gallery-thumb-item ${
-                                    activeImg === realIdx ? "is-active" : ""
-                                  }`}
-                                  onClick={() => {
-                                    if (isLast) {
-                                      setModalActiveIndex(realIdx);
-                                      setIsGalleryModalOpen(true);
-                                    } else {
-                                      setActiveImg(realIdx);
-                                    }
-                                  }}
-                                >
-                                  <img
-                                    src={resizeImage(img, 400)}
-                                    alt={`Hotel view ${realIdx}`}
-                                    loading="eager"
-                                    onError={() => {
-                                      setValidImages((prev) => prev.filter((u) => u !== img));
-                                    }}
-                                  />
-                                  {isLast && (
-                                    <div
-                                      className="tp-tour-gallery-more-overlay"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setModalActiveIndex(realIdx);
-                                        setIsGalleryModalOpen(true);
-                                      }}
-                                    >
-                                      <span>+{images.length - 5}</span>
-                                      <span style={{ fontSize: "11px", opacity: 0.85 }}>More Photos</span>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
+                      <>
+                        <button
+                          type="button"
+                          className="tp-tour-gallery-btn position-absolute start-0 top-50 translate-middle-y ms-3"
+                          aria-label="Previous image"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveImg((p) =>
+                              p === 0 ? images.length - 1 : p - 1
                             );
-                          })}
-                        </div>
-                      </div>
+                          }}
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          type="button"
+                          className="tp-tour-gallery-btn position-absolute end-0 top-50 translate-middle-y me-3"
+                          aria-label="Next image"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveImg((p) =>
+                              p === images.length - 1 ? 0 : p + 1
+                            );
+                          }}
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
                     )}
+                    <span className="tp-tour-gallery-counter">
+                      {activeImg + 1} / {images.length}
+                    </span>
+                    <a
+                      href={mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="tp-tour-gallery-map-badge"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Navigation size={13} style={{ color: "var(--tp-theme-1)" }} /> Map View
+                    </a>
                   </div>
+
+                  {images.length > 1 && (
+                    <div
+                      className={`tp-tour-gallery-thumb-grid thumbs-${Math.min(images.length - 1, 4)}`}
+                    >
+                      {images.slice(1, 5).map((img, idx) => {
+                        const realIdx = idx + 1;
+                        const isLast = idx === 3 && images.length > 5;
+                        return (
+                          <div
+                            key={realIdx}
+                            className={`tp-tour-gallery-thumb-item ${
+                              activeImg === realIdx ? "is-active" : ""
+                            }`}
+                            onClick={() => {
+                              if (isLast) {
+                                setModalActiveIndex(realIdx);
+                                setIsGalleryModalOpen(true);
+                              } else {
+                                setActiveImg(realIdx);
+                              }
+                            }}
+                          >
+                            <img
+                              src={resizeImage(img, 500)}
+                              alt={`Hotel view ${realIdx}`}
+                              loading="eager"
+                              onError={() => {
+                                setFailedImages((prev) => [...prev, img]);
+                              }}
+                            />
+                            {isLast && (
+                              <div
+                                className="tp-tour-gallery-more-overlay"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setModalActiveIndex(realIdx);
+                                  setIsGalleryModalOpen(true);
+                                }}
+                              >
+                                <span>+{images.length - 5}</span>
+                                <span style={{ fontSize: "11px", opacity: 0.85 }}>More Photos</span>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -732,7 +790,7 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                             alt={`${hotel.name} - photo ${i + 1}`}
                             loading="eager"
                             onError={() => {
-                              setValidImages((prev) => prev.filter((u) => u !== img));
+                              setFailedImages((prev) => [...prev, img]);
                             }}
                           />
                         </SwiperSlide>
@@ -778,7 +836,7 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                           alt={`Thumb ${i + 1}`}
                           loading="eager"
                           onError={() => {
-                            setValidImages((prev) => prev.filter((u) => u !== img));
+                            setFailedImages((prev) => [...prev, img]);
                           }}
                         />
                       </div>
@@ -821,7 +879,8 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                         <Users size={16} className="tp-stay-info-icon" />
                         <div className="tp-stay-info-label">Guests</div>
                         <div className="tp-stay-info-value">
-                          {adults} Ad, {children} Ch
+                          {adults} {adults === 1 ? "Adult" : "Adults"}
+                          {children > 0 ? `, ${children} ${children === 1 ? "Child" : "Children"}` : ""}
                         </div>
                       </div>
                       <div className="tp-stay-info-item">
@@ -916,6 +975,29 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                     </div>
                   </div>
 
+                  {/* Nearby Landmarks & Transit (from live hotel detail) */}
+                  {hotel.nearby_places && hotel.nearby_places.length > 0 && (
+                    <div className="mb-35">
+                      <h4 className="tp-stay-section-title">
+                        Nearby Landmarks &amp; Transit
+                      </h4>
+                      <div className="row g-2">
+                        {hotel.nearby_places.slice(0, 6).map((np, i) => (
+                          <div key={i} className="col-sm-6">
+                            <div className="p-3 rounded-3 border bg-light-subtle d-flex justify-content-between align-items-center gap-2">
+                              <span className="fw-medium text-dark small text-truncate">{np.name}</span>
+                              {np.transportations?.[0] && (
+                                <span className="badge bg-white text-dark border flex-shrink-0" style={{ fontSize: "11px" }}>
+                                  {np.transportations[0].duration} {np.transportations[0].type}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Free Cancellation Banner */}
                   <div className="tp-stay-policy-banner">
                     <ShieldCheck size={22} className="text-dark opacity-75 flex-shrink-0" />
@@ -938,23 +1020,25 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                       {/* Price Section */}
                       <div className="tp-stay-price-header">
                         <div className="tp-stay-price-label">
-                          Price shown on card
+                          {isUpdatingPrice ? "Updating live rate..." : "Live nightly room rate"}
                         </div>
                         <div className="d-flex align-items-baseline gap-2">
                           <span className="tp-stay-new-price">
-                            {displayPrice}
+                            {nightlyRate > 0 ? displayPrice : loading ? "Checking..." : "On Request"}
                           </span>
-                          {displayOriginalPrice && (
+                          {nightlyRate > 0 && displayOriginalPrice && Number(displayOriginalPrice) > nightlyRate && (
                             <span className="tp-stay-old-price">
                               {typeof displayOriginalPrice === "number" ? formatPrice(displayOriginalPrice) : displayOriginalPrice}
                             </span>
                           )}
-                          <span className="tp-stay-price-suffix">
-                            / adult / night
-                          </span>
+                          {nightlyRate > 0 && (
+                            <span className="tp-stay-price-suffix">
+                              / room / night
+                            </span>
+                          )}
                         </div>
                         <div className="tp-stay-guarantee-pill">
-                          Best Price Guaranteed • 10% Off Applied
+                          {hotel.cancellation || "Free cancellation up to 24h before check-in"}
                         </div>
                       </div>
 
@@ -972,8 +1056,9 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                               value={checkInDate}
                               min={new Date().toISOString().split("T")[0]}
                               onChange={(e) => {
-                                setCheckInDate(e.target.value);
-                                handleDateOrGuestChange();
+                                const nextIn = e.target.value;
+                                setCheckInDate(nextIn);
+                                refreshLiveRate(nextIn, checkOutDate, adults);
                               }}
                             />
                           </div>
@@ -987,15 +1072,49 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                               value={checkOutDate}
                               min={checkInDate}
                               onChange={(e) => {
-                                setCheckOutDate(e.target.value);
-                                handleDateOrGuestChange();
+                                const nextOut = e.target.value;
+                                setCheckOutDate(nextOut);
+                                refreshLiveRate(checkInDate, nextOut, adults);
                               }}
                             />
                           </div>
                         </div>
 
-                        {/* Guests Counter Selector */}
+                        {/* Rooms & Guests Counter Selector */}
                         <div className="tp-stay-guest-counter-box">
+                          {/* Rooms */}
+                          <div className="tp-stay-guest-row mb-2 pb-2 border-bottom">
+                            <div>
+                              <div className="fw-semibold text-dark small">Rooms</div>
+                              <div className="text-muted" style={{ fontSize: "11px" }}>
+                                Up to 2 adults / room
+                              </div>
+                            </div>
+                            <div className="d-flex align-items-center gap-2">
+                              <button
+                                type="button"
+                                className="tp-stay-counter-btn"
+                                disabled={rooms <= 1}
+                                onClick={() => setRooms((r) => Math.max(1, r - 1))}
+                                aria-label="Decrease rooms"
+                              >
+                                <Minus size={13} />
+                              </button>
+                              <span className="fw-bold text-dark small" style={{ minWidth: "18px", textAlign: "center" }}>
+                                {rooms}
+                              </span>
+                              <button
+                                type="button"
+                                className="tp-stay-counter-btn"
+                                disabled={rooms >= 6}
+                                onClick={() => setRooms((r) => Math.min(6, r + 1))}
+                                aria-label="Increase rooms"
+                              >
+                                <Plus size={13} />
+                              </button>
+                            </div>
+                          </div>
+
                           {/* Adults */}
                           <div className="tp-stay-guest-row mb-2">
                             <div>
@@ -1003,7 +1122,9 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                                 Adults (12+ yrs)
                               </div>
                               <div className="text-muted" style={{ fontSize: "11px" }}>
-                                {formatPrice(calculation.adultRate)} / night
+                                {calculation.extraAdults > 0
+                                  ? `${calculation.extraAdults} extra adult (+${formatPrice(calculation.extraAdultRate)}/night)`
+                                  : "Included in room rate"}
                               </div>
                             </div>
                             <div className="d-flex align-items-center gap-2">
@@ -1012,9 +1133,11 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                                 className="tp-stay-counter-btn"
                                 disabled={adults <= 1}
                                 onClick={() => {
-                                  setAdults((a) => Math.max(1, a - 1));
-                                  handleDateOrGuestChange();
+                                  const nextAdults = Math.max(1, adults - 1);
+                                  setAdults(nextAdults);
+                                  refreshLiveRate(checkInDate, checkOutDate, nextAdults);
                                 }}
+                                aria-label="Decrease adults"
                               >
                                 <Minus size={13} />
                               </button>
@@ -1024,11 +1147,13 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                               <button
                                 type="button"
                                 className="tp-stay-counter-btn"
-                                disabled={adults >= 10}
+                                disabled={adults >= 12}
                                 onClick={() => {
-                                  setAdults((a) => a + 1);
-                                  handleDateOrGuestChange();
+                                  const nextAdults = adults + 1;
+                                  setAdults(nextAdults);
+                                  refreshLiveRate(checkInDate, checkOutDate, nextAdults);
                                 }}
+                                aria-label="Increase adults"
                               >
                                 <Plus size={13} />
                               </button>
@@ -1042,7 +1167,7 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                                 Children (2-11 yrs)
                               </div>
                               <div className="text-muted" style={{ fontSize: "11px" }}>
-                                50% Off ({formatPrice(calculation.childRate)})
+                                {nightlyRate > 0 ? `${formatPrice(calculation.extraChildRate)} / child / night` : "Child fare on request"}
                               </div>
                             </div>
                             <div className="d-flex align-items-center gap-2">
@@ -1050,10 +1175,8 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                                 type="button"
                                 className="tp-stay-counter-btn"
                                 disabled={children <= 0}
-                                onClick={() => {
-                                  setChildren((c) => Math.max(0, c - 1));
-                                  handleDateOrGuestChange();
-                                }}
+                                onClick={() => setChildren((c) => Math.max(0, c - 1))}
+                                aria-label="Decrease children"
                               >
                                 <Minus size={13} />
                               </button>
@@ -1064,10 +1187,8 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                                 type="button"
                                 className="tp-stay-counter-btn"
                                 disabled={children >= 6}
-                                onClick={() => {
-                                  setChildren((c) => c + 1);
-                                  handleDateOrGuestChange();
-                                }}
+                                onClick={() => setChildren((c) => Math.min(6, c + 1))}
+                                aria-label="Increase children"
                               >
                                 <Plus size={13} />
                               </button>
@@ -1076,58 +1197,71 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                         </div>
 
                         {/* ── Real-Time Dynamic Price Breakdown Table ──── */}
-                        <div
-                          className="tp-stay-breakdown-card"
-                          style={{
-                            opacity: isUpdatingPrice ? 0.6 : 1,
-                            transition: "opacity 0.2s ease",
-                          }}
-                        >
-                          <div className="tp-stay-breakdown-header">
-                            <span className="d-flex align-items-center gap-1">
-                              <Receipt size={14} className="opacity-75" /> Fare Breakdown
-                            </span>
-                            <span className="badge bg-dark bg-opacity-10 text-dark" style={{ fontSize: "10px" }}>
-                              {numberOfNights} {numberOfNights === 1 ? "Night" : "Nights"}
-                            </span>
-                          </div>
-
-                          <div className="d-flex flex-column gap-1">
-                            <div className="tp-stay-breakdown-row">
-                              <span>
-                                Adults ({adults} × {formatPrice(calculation.adultRate)}):
+                        {nightlyRate > 0 && (
+                          <div
+                            className="tp-stay-breakdown-card"
+                            style={{
+                              opacity: isUpdatingPrice ? 0.6 : 1,
+                              transition: "opacity 0.2s ease",
+                            }}
+                          >
+                            <div className="tp-stay-breakdown-header">
+                              <span className="d-flex align-items-center gap-1">
+                                <Receipt size={14} className="opacity-75" /> Fare Breakdown
                               </span>
-                              <span className="text-dark fw-medium">{formatPrice(adults * calculation.adultRate * numberOfNights)}</span>
+                              <span className="badge bg-dark bg-opacity-10 text-dark" style={{ fontSize: "10px" }}>
+                                {rooms} {rooms === 1 ? "Room" : "Rooms"} · {numberOfNights} {numberOfNights === 1 ? "Night" : "Nights"}
+                              </span>
                             </div>
 
-                            {children > 0 && (
+                            <div className="d-flex flex-column gap-1">
                               <div className="tp-stay-breakdown-row">
                                 <span>
-                                  Children ({children} × {formatPrice(calculation.childRate)}):
+                                  Room Tariff ({rooms} × {numberOfNights}n × {formatPrice(calculation.nightlyRate)}):
                                 </span>
-                                <span className="text-dark fw-medium">{formatPrice(children * calculation.childRate * numberOfNights)}</span>
+                                <span className="text-dark fw-medium">{formatPrice(calculation.roomCharge)}</span>
                               </div>
-                            )}
 
-                            <div className="tp-stay-breakdown-row text-success">
-                              <span className="d-flex align-items-center gap-1">
-                                <Percent size={12} /> Special Promo Discount (10%):
-                              </span>
-                              <span className="fw-semibold">-{formatPrice(calculation.discount)}</span>
-                            </div>
+                              {calculation.extraAdults > 0 && (
+                                <div className="tp-stay-breakdown-row">
+                                  <span>
+                                    Extra Adults ({calculation.extraAdults} × {numberOfNights}n):
+                                  </span>
+                                  <span className="text-dark fw-medium">
+                                    {formatPrice(calculation.extraAdults * calculation.extraAdultRate * numberOfNights)}
+                                  </span>
+                                </div>
+                              )}
 
-                            <div className="tp-stay-breakdown-row">
-                              <span>Applicable GST (18%):</span>
-                              <span className="text-dark fw-medium">{formatPrice(calculation.gstAmount)}</span>
-                            </div>
+                              {children > 0 && (
+                                <div className="tp-stay-breakdown-row">
+                                  <span>
+                                    Children ({children} × {numberOfNights}n):
+                                  </span>
+                                  <span className="text-dark fw-medium">
+                                    {formatPrice(children * calculation.extraChildRate * numberOfNights)}
+                                  </span>
+                                </div>
+                              )}
 
-                            {/* Total Payable */}
-                            <div className="tp-stay-breakdown-total">
-                              <span>Total Amount:</span>
-                              <span className="fs-6 text-dark">{formatPrice(calculation.finalTotal)}</span>
+                              <div className="tp-stay-breakdown-row">
+                                <span>Subtotal:</span>
+                                <span className="text-dark fw-medium">{formatPrice(calculation.subtotal)}</span>
+                              </div>
+
+                              <div className="tp-stay-breakdown-row">
+                                <span>Hotel GST ({Math.round(calculation.gstRate * 100)}%):</span>
+                                <span className="text-dark fw-medium">{formatPrice(calculation.gstAmount)}</span>
+                              </div>
+
+                              {/* Total Payable */}
+                              <div className="tp-stay-breakdown-total">
+                                <span>Total Payable:</span>
+                                <span className="fs-6 text-dark">{formatPrice(calculation.finalTotal)}</span>
+                              </div>
                             </div>
                           </div>
-                        </div>
+                        )}
                       </div>
 
                       {/* Universal Action Buttons */}
@@ -1136,12 +1270,12 @@ const TourDetails: React.FC<TourDetailsProps> = ({
                           variant="background"
                           size="md"
                           fullWidth
-                          href={hotel.link || mapsUrl}
+                          href={hotel.link && hotel.link !== "#" ? hotel.link : mapsUrl}
                           target="_blank"
                           icon={<CreditCard size={15} />}
                           iconPosition="left"
                         >
-                          Book Now for {formatPrice(calculation.finalTotal)}
+                          {nightlyRate > 0 ? `Book Now for ${formatPrice(calculation.finalTotal)}` : "Check Availability & Book"}
                         </Button>
                         <Button
                           variant="stroke"

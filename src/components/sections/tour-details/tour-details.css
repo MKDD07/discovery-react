@@ -1,0 +1,441 @@
+.tp-tour-breadcrumb-bar {
+  background: #f5f8f5;
+  border-bottom: 1px solid #e6ede7;
+  padding: 14px 0;
+}
+
+.tp-tour-breadcrumb-list {
+  background: none;
+  padding: 0;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.tp-tour-breadcrumb-list .breadcrumb-item + .breadcrumb-item::before {
+  display: none;
+}
+
+.tp-tour-breadcrumb-list a {
+  color: #566359;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.tp-tour-breadcrumb-list a:hover {
+  color: #173c2c;
+}
+
+.tp-tour-breadcrumb-list .breadcrumb-item.active {
+  color: #173c2c;
+  font-weight: 600;
+}
+
+.tp-tour-breadcrumb-sep {
+  color: #9ba89e;
+  font-size: 0.65rem;
+}
+
+.tp-tour-details-area {
+  background: #fff;
+  padding-top: 28px !important;
+}
+
+.tp-tour-details-top {
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.tp-tour-details-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tp-tour-details-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4f5e53;
+}
+
+.tp-tour-details-loc svg {
+  color: #84c418;
+}
+
+.tp-tour-details-heading {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #10241b;
+  margin-bottom: 12px;
+}
+
+.tp-tour-meta-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-tour-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f5f8f5;
+  border: 1px solid #e7eee8;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #2b4235;
+}
+
+.tp-tour-meta-pill.is-rating {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #10241b;
+  font-weight: 700;
+}
+
+.tp-tour-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #dce5de;
+  background: #fff;
+  color: #173c2c;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tp-tour-action-pill:hover {
+  background: #f5f8f5;
+  border-color: #c2d2c6;
+}
+
+.tp-tour-action-pill.is-saved {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.tp-tour-gallery-bento {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 10px;
+  height: 540px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(16, 40, 30, 0.12);
+}
+
+.tp-tour-gallery-bento.count-1 {
+  grid-template-columns: 1fr;
+}
+
+.tp-tour-gallery-bento.count-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tp-tour-gallery-bento .tp-tour-gallery-stage {
+  height: 540px !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.tp-tour-gallery-bento .tp-tour-gallery-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tp-tour-gallery-thumb-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  height: 540px !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.tp-tour-gallery-thumb-grid.thumbs-1 {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+.tp-tour-gallery-thumb-grid.thumbs-2 {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.tp-tour-gallery-thumb-item {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  cursor: pointer !important;
+  border: 2px solid transparent !important;
+  transition: opacity 0.2s ease, border-color 0.2s ease !important;
+}
+
+.tp-tour-gallery-thumb-item:hover {
+  opacity: 0.92;
+}
+
+.tp-tour-gallery-thumb-item.is-active {
+  border-color: #84c418 !important;
+}
+
+.tp-tour-gallery-thumb-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* ── Gallery Lightbox Modal (Deep Forest-Emerald Theme) ─────────────── */
+.tp-gallery-modal-overlay {
+  background: rgba(8, 22, 16, 0.95) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+.tp-gallery-modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.tp-gallery-modal-counter {
+  background: rgba(132, 196, 24, 0.16) !important;
+  color: #c7ef84 !important;
+  border: 1px solid rgba(132, 196, 24, 0.3) !important;
+}
+
+.tp-gallery-modal-close,
+.tp-gallery-modal-arrow-prev,
+.tp-gallery-modal-arrow-next {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
+}
+
+.tp-gallery-modal-close:hover,
+.tp-gallery-modal-arrow-prev:hover,
+.tp-gallery-modal-arrow-next:hover {
+  background: #84c418 !important;
+  border-color: #84c418 !important;
+  color: #10241b !important;
+}
+
+.tp-gallery-modal-thumb-strip.is-active {
+  border-color: #84c418 !important;
+}
+
+@media (max-width: 991.98px) {
+  .tp-tour-gallery-bento,
+  .tp-tour-gallery-bento.count-1,
+  .tp-tour-gallery-bento.count-2 {
+    grid-template-columns: 1fr;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 360px;
+  }
+  .tp-tour-gallery-bento .tp-tour-gallery-stage {
+    height: 100% !important;
+  }
+  .tp-tour-gallery-thumb-grid {
+    display: none !important;
+  }
+}
+
+/* ── Editorial Left Column (no nested boxes-in-boxes) ──────────────── */
+.tp-stay-section-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #edf1ee !important;
+  border-radius: 0 !important;
+  padding: 0 0 28px !important;
+  margin-bottom: 28px !important;
+  box-shadow: none !important;
+}
+
+.tp-stay-section-title {
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  color: #10241b !important;
+  margin-bottom: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.tp-stay-desc {
+  font-size: 0.94rem !important;
+  line-height: 1.7 !important;
+  color: #4f5e53 !important;
+  margin-bottom: 20px !important;
+}
+
+.tp-stay-info-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  background: #f5f8f5 !important;
+  border: 1px solid #e4ece5 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+}
+
+.tp-stay-info-item {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid #e4ece5 !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  text-align: left !important;
+}
+
+.tp-stay-info-item:last-child {
+  border-right: none !important;
+}
+
+.tp-stay-info-icon {
+  color: #5b8c0e !important;
+  margin-bottom: 6px !important;
+}
+
+.tp-stay-info-label {
+  font-size: 0.7rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #6b786e !important;
+  font-weight: 600 !important;
+}
+
+.tp-stay-info-value {
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: #10241b !important;
+  margin-top: 2px !important;
+}
+
+/* Amenities as compact pill chips */
+.tp-stay-amenity-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.tp-stay-amenity-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  background: #f5f8f5 !important;
+  border: 1px solid #e4ece5 !important;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+}
+
+.tp-stay-amenity-icon {
+  color: #5b8c0e !important;
+}
+
+.tp-stay-amenity-text {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: #173c2c !important;
+}
+
+/* Inclusions & Exclusions */
+.tp-stay-plan-box {
+  background: #f8faf8 !important;
+  border: 1px solid #e7eee8 !important;
+  border-radius: 14px !important;
+  padding: 18px !important;
+}
+
+.tp-stay-plan-item svg {
+  color: #5b8c0e !important;
+}
+
+.tp-stay-policy-banner {
+  background: #eef7e3 !important;
+  border: 1px solid #d5ebc0 !important;
+  border-radius: 14px !important;
+  padding: 16px 20px !important;
+}
+
+/* ── Right Booking & Calculator Card ──────────────────────────────── */
+.tp-stay-booking-card {
+  background: #ffffff !important;
+  border: 1px solid #e2ebe3 !important;
+  border-top: 4px solid #84c418 !important;
+  border-radius: 18px !important;
+  padding: 22px !important;
+  box-shadow: 0 18px 42px rgba(16, 40, 30, 0.08) !important;
+}
+
+.tp-stay-new-price {
+  font-size: 1.65rem !important;
+  font-weight: 800 !important;
+  color: #173c2c !important;
+}
+
+.tp-stay-guarantee-pill {
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  color: #365c0a !important;
+  background: #eef7e3 !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+}
+
+.tp-stay-date-input {
+  background: #f8faf8 !important;
+  border: 1px solid #dce5de !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+}
+
+.tp-stay-guest-counter-box {
+  background: #ffffff !important;
+  border: 1px solid #e7eee8 !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+}
+
+.tp-stay-breakdown-card {
+  background: #f5f8f5 !important;
+  border: 1px solid #e4ece5 !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+}
+
+@media (max-width: 767.98px) {
+  .tp-stay-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .tp-stay-info-item {
+    border-bottom: 1px solid #e4ece5 !important;
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "place_id": "ChIJCUxYbkHBaDkRkBUk7QtHcMw",
+  "amenities": [
+    "Free Wi-Fi",
+    "Paid breakfast",
+    "Free parking",
+    "Air-conditioned",
+    "Laundry service",
+    "Room service",
+    "Restaurant"
+  ],
+  "check_in_time": "12:00 PM",
+  "check_out_time": "11:00 AM",
+  "plus_code": "8M74+R4 Bhilwara, Rajasthan",
+  "gps_coordinates": {
+    "latitude": 25.3145596,
+    "longitude": 74.65527999999999
+  },
+  "rating_summary": [
+    {
+      "stars": 1,
+      "amount": 0
+    },
+    {
+      "stars": 2,
+      "amount": 0
+    },
+    {
+      "stars": 3,
+      "amount": 0
+    },
+    {
+      "stars": 4,
+      "amount": 0
+    },
+    {
+      "stars": 5,
+      "amount": 13
+    }
+  ],
+  "location_summary": {
+    "ratings": {
+      "total": {
+        "value": 2.9038990643381526,
+        "verdict": "Good for visitors"
+      },
+      "proximity_to_things_to_do": {
+        "value": 4.323073119343881,
+        "verdict": "Great"
+      },
+      "proximity_to_transit": {
+        "value": 0,
+        "verdict": "Not great"
+      },
+      "airport_access": {
+        "value": 1.655951190826485,
+        "verdict": "OK"
+      }
+    }
+  },
+  "reviews": [
+    {
+      "username": "Kamlesh Kumawat",
+      "rating": 5,
+      "description": "Delicious food and quick service. A wonderful place to enjoy quality time with family and friends.",
+      "date": "3 months ago",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tzM1ZYVTNUVXR3V1ZsTmRXNUNkVmhSUmxwc2JHYxAB!2m1!1s0x0:0xcc70470bed241590!3m1!1s2@1:CAIQACodChtycF9oOks3VXU3TUtwWVlNdW5CdVhRRlpsbGc%7C%7C?hl=en-GB"
+    },
+    {
+      "username": "Subhash Swarnkar",
+      "rating": 5,
+      "description": "Wonderful place for every event",
+      "date": "3 months ago",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pCMWJHUmZZa2hNVG5WSU4xOXVNMkZYTms1dmVFRRAB!2m1!1s0x0:0xcc70470bed241590!3m1!1s2@1:CAIQACodChtycF9oOjB1bGRfYkhMTnVIN19uM2FXNk5veEE%7C%7C?hl=en-GB"
+    },
+    {
+      "username": "Devkishan salvi Devkishan salvi",
+      "rating": 5,
+      "description": "Nice food",
+      "date": "4 months ago",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2w4elZsZFlhVVJNWDE5NlZsZENNa2xVYlRNd1ptYxAB!2m1!1s0x0:0xcc70470bed241590!3m1!1s2@1:CAIQACodChtycF9oOl8zVldYaURMX196VldCMklUbTMwZmc%7C%7C?hl=en-GB"
+    },
+    {
+      "username": "Govind Gurjar47",
+      "rating": 5,
+      "description": "यहाँ रुकने का अनुभव शानदार रहा। कमरे साफ\\-सुथरे थे और स्टाफ हर समय मदद के लिए तैयार था।",
+      "date": "4 months ago",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2sxRlFsVTBTVUZ3UW0xWU5UZFdkMjF1WjBkYUxWRRAB!2m1!1s0x0:0xcc70470bed241590!3m1!1s2@1:CAIQACodChtycF9oOk1FQlU0SUFwQm1YNTdWd21uZ0daLVE%7C%7C?hl=en-GB"
+    },
+    {
+      "username": "Shambhu lal Kumawat",
+      "rating": 5,
+      "description": "⭐⭐⭐⭐⭐\n\nबहुत ही शानदार जगह है। Resort का माहौल बहुत अच्छा और शांत है। खाना स्वादिष्ट और quality भी अच्छी लगी। Staff का व्यवहार काफी अच्छा और service भी बढ़िया रही। Family के साथ समय बिताने और किसी function या party के लिए भी बहुत अच्छी जगह है। Overall experience बहुत शानदार रहा। Bhilwara में एक बार जरूर visit करना चाहिए। 😊❤️",
+      "date": "3 months ago",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tWM2JVRkVURk5vWmtkRmNqWk5Oak5zV25sQ1YzYxAB!2m1!1s0x0:0xcc70470bed241590!3m1!1s2@1:CAIQACodChtycF9oOkV3bUFETFNoZkdFcjZNNjNsWnlCV3c%7C%7C?hl=en-GB"
+    }
+  ],
+  "offers": [
+    {
+      "source": "Bluepillow.it",
+      "price": "",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyjep_iGEU5up026-J5V_uNWRPf5FZGRWHqezJs_KjKX2t5593HwgKeyruHFP2EXECsiSC1oOl1Js_r_J2LWIu_-0b8YmWB8lU4TEgjwLnsW0GCnsv0QvepQBU35A-4ZiQy0_nahttUUjszxYCnfagxKyJqyAm2L6g6pafZIaj0vm61hI9bzyY4SKA&pcurl=https://www.bluepillow.it/search/6affa394e953c9d468433d0d?begin%3D2026-12-12%26end%3D2026-12-13%26block_id%3D-b,UEorKzAixucXAZnKKjw-qddPDUr_OQMutTMQYNfXRoc,-bpag-Hotel%26fees%3D0.36%26tax%3D0.36%26total%3D5.88%26adults%3D2%26childs%3D0%26infants%3D0%26childrens%3D0%26country%3DIT%26currency%3DEUR%26language%3Den%26source%3Dmapresults%26utm_campaign%3Dhotel%26prid%3D&s=ALZo0YKNWaq8ulMh1mowEnNYD-F_"
+    }
+  ],
+  "dates": {
+    "start": "2026-12-12",
+    "end": "2026-12-13"
+  },
+  "photos": [
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QhqsTTy_rIaGnnEQ9jOPZzzR85BHKLseSQ9TakWMTLXkKByUSCiN_1twMk9ZBlrynPMJVGJuuiruMV1UkcwzwTUpuomjmhKjH84OrN9JKkrGNoPoVWMv3uYfV6H3VNKJlhxRK7agF9jG_j=w4284-h5712-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ReVw9yzKreXxO81rLGysMiYAilFIw3wDON8dnwPCAaeJxK2SJQuYQPnBAP_dw5wo6MwgRRCttdzaR56CJPa8ESbDhQB6rsQPxwcSYdVP4p-dQt64Szqv49BoKA6Huh6UX5vVK2eI29vrXm=w4284-h5712-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SuDa1hGJKcq4SjWzDMz2tJAeZntz_K6K84fTXCqjyKq-GERQMnbmp46_KGMQxR_ZeXgNHI2yIeRIa1K_wncKNjEVs9QTRwoY5EFYH9r3L9xrq8vlCRx3xetetueyVsz0oD7gdcDDaEITs=w5712-h4284-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QHODy16boUmTV7LSfIaArD1kMl1yhvOphuuzO0x84lsItD7-IwHi3hIbCjqiDZX6lk2TmZYnKFda31OAyqnGTQiwJbZm5Snxm0fAZNNCh2-UBbVflvLplh5wWeueGcx2vk4OvGGTzDxbE=w900-h1600-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SXooeUvMNCPZ3MKUX7RtmKpuGo6rr5rL4Og-6-xN6jR-h58Dg7ml9s3tMI34CyUDXZ9PlhpvNYjaKHdgFhX61RxfqEwybI7s7P1TNXuirvEY3zx7GbMTH_Xk0GC6jH_6kFYOXJTiiOuv8=w5712-h4284-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TEWPcA8W75pw5oFYgz6n_6RNSkfuZbNvVGQKvaiAztQIsvMcFLufSbS6u8S4Gk3YshoazxwQk4wnkwgeg_GVpb1GgYF7I-qbSdzfpfEI0qbiuZBoAR5-8cvSPKOXCkDNc5xZy-Oc9x10vv=w960-h1280-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RLgXqMr68DlQqOd5zRwYjh0Ur2T4oYN3HPgS12ei7p_RR3e7WRpBX7k7urWU5KOW9adFWoNhtI2pzd4yloOGzT6YE07c9CmzqIgBOOWCFXqmlA0pV3z6OowwtwxoZaicwSC4UltW8adlVO=w960-h1280-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TczFJ_1OyhYXLEtGd_r37zF0HlQtVPbJxS9RLX0WvLoJmgXuzIaj2hlEW1EkQWsTFVIfWLTuGT4Il7fxl0lvfqBMf-Mihm9UtccX7Bhl_IHCl2WWy0H_y_pAVQvgoVe6hG6xuTg1Ru3qLG=w720-h1280-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QUM1xlAtXpO6mYhJ5b97i1r7CinDGs_PTdWKusHJ9DMbOM5Xg-zcuZXFB10bDkrrcsGOX5oW8jDdoU2nrMzNWvUdLJLR6ZKSW8-yBrBXFfpYY8sR5mhXhW-MCO68edNGAE9iWUNrIgHWv5=w1600-h1066-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SynJ6MJQlcXK4g8WVMB1bHI7d5SEp-l5Z-2_44lLnZnnQZMNgu9zXlN0r5gNJRTUqCNt-gN9-cXjMgFBO3iFl2sazcnjnNt3-m7G-egRodBkUCVQ1SqxR5l6G6QAwEj-wqQwuP7NitIUr_=w719-h1280-k-no"
+  ]
+}

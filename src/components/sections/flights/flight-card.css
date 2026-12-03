@@ -1,0 +1,223 @@
+.tp-flight-section .tp-tour-slider-arrow-box {
+  top: calc(50% - 16px);
+  left: -24px;
+  right: -24px;
+}
+
+.tp-flight-card.flight-card-redesign {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #e8eeea;
+  border-radius: 16px;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(16, 40, 30, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tp-flight-card.flight-card-redesign:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(16, 40, 30, 0.1);
+}
+
+.flight-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eef2ef;
+}
+
+.flight-airline-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.flight-airline-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #edf2ef;
+  background: #f8faf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: #173c2c;
+}
+
+.flight-airline-logo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.flight-airline-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #10241b;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flight-airline-sub {
+  font-size: 0.74rem;
+  color: #5d6a60;
+  margin-top: 2px;
+}
+
+.flight-price-wrap {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.flight-price-amount {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #173c2c;
+  line-height: 1.15;
+}
+
+.flight-price-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: #6b786e;
+}
+
+.flight-route-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 14px;
+}
+
+.flight-endpoint-time {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #10241b;
+  line-height: 1.2;
+}
+
+.flight-endpoint-code {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2f4b3c;
+  margin-top: 2px;
+}
+
+.flight-endpoint-city {
+  font-size: 0.71rem;
+  color: #6b786e;
+  max-width: 92px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flight-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.flight-duration-text {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #566359;
+}
+
+.flight-track-line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #cbd5ce 0 5px,
+    transparent 5px 9px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flight-track-line i {
+  background: #fff;
+  padding: 0 6px;
+  color: #84c418;
+  font-size: 0.8rem;
+}
+
+.flight-stops-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef7e3;
+  color: #365c0a;
+  white-space: nowrap;
+}
+
+.flight-stops-pill.has-stops {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.flight-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #eef2ef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.flight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f3f7f4;
+  color: #2f4b3c;
+}
+
+.flight-chip i {
+  color: #5b8c0e;
+  font-size: 0.68rem;
+}
+
+.flight-book-btn {
+  display: inline-block;
+  background: var(--tp-theme-1, #84c418);
+  color: #fff !important;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.flight-book-btn:hover {
+  background: #6fa812;
+  color: #fff !important;
+}

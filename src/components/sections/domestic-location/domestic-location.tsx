@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useId } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -12,6 +12,7 @@ import SerpAPI, { SerpHotelResult, searchHotelsFromDB } from "../../../services/
 export interface DomesticLocationSettings {
   // Data
   location?: string;
+  region?: "india" | "international";
   maxCards?: number;
 
   // Layout
@@ -34,7 +35,8 @@ export interface DomesticLocationSettings {
 
 export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
   location = "Bangkok",
-  maxCards = 4,
+  region = "india",
+  maxCards = 20,
   layout = "grid",
   title,
   subtitle = "Popular Packages",
@@ -45,6 +47,7 @@ export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
   btnHref = "#",
   tabs,
 }) => {
+  const navId = useId().replace(/:/g, "");
   const [hotels, setHotels] = useState<SerpHotelResult[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +64,7 @@ export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
     setLoading(true);
     setError(null);
 
-    searchHotelsFromDB({ q: searchLocation, region: "india", limit: maxCards })
+    searchHotelsFromDB({ q: searchLocation, region, limit: maxCards })
       .then((hotels) => {
         if (!isMounted) return;
         setHotels(hotels);
@@ -78,7 +81,7 @@ export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
     return () => {
       isMounted = false;
     };
-  }, [searchLocation, maxCards]);
+  }, [searchLocation, region, maxCards]);
 
   const handleTabChange = (tabId: string) => {
     setActiveTab(tabId);
@@ -93,8 +96,8 @@ export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
             spaceBetween={20}
             slidesPerView={1.3}
             navigation={{
-              prevEl: ".tp-tour-slider-arrow-prev",
-              nextEl: ".tp-tour-slider-arrow-next",
+              prevEl: `.tp-domestic-prev-${navId}`,
+              nextEl: `.tp-domestic-next-${navId}`,
             }}
             pagination={{ clickable: true }}
             autoplay={{ delay: 4000, disableOnInteraction: false }}
@@ -108,22 +111,24 @@ export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
             }}
             className="tp-tour-swiper"
           >
-            {hotels.map((hotel, idx) => (
-              <SwiperSlide key={idx}>
-                <DomesticCard hotel={hotel} location={searchLocation} />
+            {hotels.map(hotel => (
+              <SwiperSlide key={hotel.place_id || hotel.name}>
+                <DomesticCard hotel={hotel} location={searchLocation} domesticSlide />
               </SwiperSlide>
             ))}
           </Swiper>
           <div className="tp-tour-slider-arrow-box d-none d-md-flex align-items-center justify-content-between">
             <button
-              className="tp-tour-slider-arrow-prev london-prev"
+              type="button"
+              className={`tp-tour-slider-arrow-prev tp-domestic-prev-${navId}`}
               tabIndex={0}
               aria-label="Previous slide"
             >
               <i className="fa-solid fa-chevron-left"></i>
             </button>
             <button
-              className="tp-tour-slider-arrow-next london-next"
+              type="button"
+              className={`tp-tour-slider-arrow-next tp-domestic-next-${navId}`}
               tabIndex={0}
               aria-label="Next slide"
             >
@@ -173,7 +178,7 @@ export const DomesticLocation: React.FC<DomesticLocationSettings> = ({
           </div>
         )}
 
-        {!loading && !error && renderCards()}
+        {!loading && !error && (hotels.length ? renderCards() : <p>No hotels available in {searchLocation}.</p>)}
       </div>
     </section>
   );

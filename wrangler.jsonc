@@ -10,6 +10,11 @@
   },
   "d1_databases": [
     {
+      "binding": "PLACES_DB",
+      "database_name": "discoveryconvoy-hotels",
+      "database_id": "f19997f0-92c7-487b-bbd6-436296750a24"
+    },
+    {
       "binding": "DB",
       "database_name": "discoveryconvoy-login",
       "database_id": "85ee9b2f-ba0e-4146-8d8f-94c062cc6bf0"

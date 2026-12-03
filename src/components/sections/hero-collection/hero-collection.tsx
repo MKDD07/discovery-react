@@ -53,7 +53,9 @@ export const HeroCollection: React.FC<HeroCollectionProps> = ({
     <div
       className="tp-breadcrumb-area tp-breadcrumb-ptb-3 tp-breadcrumb-overly p-relative overflow-hidden"
       style={{
-        minHeight: "440px",
+        minHeight: "300px",
+        maxHeight: "400px",
+        height: "clamp(300px, 34vw, 400px)",
         display: "flex",
         alignItems: "center",
         backgroundColor: "#071516",

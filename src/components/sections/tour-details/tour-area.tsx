@@ -1,12 +1,25 @@
 import React, { useEffect, useState } from "react";
-import SerpAPI, { SerpHotelResult, searchHotelsFromDB } from "../../../services/serpApi";
+import "@aejkatappaja/phantom-ui";
+import { SerpHotelResult, searchHotelsFromDB } from "../../../services/serpApi";
 import DomesticCard from "../../snippets/domestic-card/domestic-card";
-import DomesticCardSkeleton from "../../snippets/domestic-card/domestic-card-skeleton";
 
 interface TourAreaProps {
   location?: string;
   maxCards?: number;
 }
+
+const PLACEHOLDER_STAYS: SerpHotelResult[] = Array.from({ length: 4 }, (_, idx) => ({
+  place_id: `related-placeholder-${idx}`,
+  name: "Curated Heritage Stay",
+  rating: 4.6,
+  reviews: 850,
+  price: "₹9,500",
+  rawPrice: 9500,
+  link: "#",
+  thumbnail: "",
+  images: [],
+  amenities: ["Free Wi-Fi", "Breakfast", "Pool"],
+}));
 
 const TourArea: React.FC<TourAreaProps> = ({
   location = "India",
@@ -22,73 +35,79 @@ const TourArea: React.FC<TourAreaProps> = ({
     setError(null);
 
     searchHotelsFromDB({ q: location, limit: maxCards })
-      .then((hotels) => {
+      .then((results) => {
         if (!isMounted) return;
-        setHotels(hotels);
+        setHotels(results);
       })
       .catch(() => {
         if (!isMounted) return;
-        setError("Could not load related tours.");
+        setError("Could not load related stays.");
       })
       .finally(() => {
         if (isMounted) setLoading(false);
       });
 
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+    };
   }, [location, maxCards]);
 
+  const locationSlug = encodeURIComponent(location.toLowerCase().replace(/\s+/g, "-"));
+
+  const navigateAll = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.history.pushState({}, "", `/destination/${locationSlug}`);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  };
+
+  if (!loading && !error && hotels.length === 0) return null;
+
   return (
-    <>
-      {/* tp-tour-area-start */}
-      <section className="tp-tour-area pt-60 pb-40">
-        <div className="container container-1350">
-          {/* Section header */}
-          <div className="row mb-35">
-            <div className="col-12">
-              <div className="tp-section-title-wrapper d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <div>
-                  <span className="tp-section-subtitle mb-5 d-block">
-                    <i className="fa-solid fa-compass me-1"></i> Related
-                  </span>
-                  <h2 className="tp-section-title fw-700 mb-0">
-                    Tours in <span className="tp-highlight">{location}</span>
-                  </h2>
-                </div>
-                <a href="/" className="tp-btn-sm fw-500 tp-ff-inter">
-                  View All Tours
-                </a>
-              </div>
-            </div>
+    <section className="tp-tour-area pt-60 pb-60" style={{ backgroundColor: "#f8faf8", borderTop: "1px solid #edf1ee" }}>
+      <div className="container container-1350">
+        <div className="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-30">
+          <div>
+            <span className="tp-section-subtitle d-inline-flex mb-10">
+              <i className="fa-solid fa-compass" aria-hidden="true"></i>
+              Related Stays
+            </span>
+            <h2 className="tp-section-title fw-600 mb-0">
+              More stays in {location}
+            </h2>
           </div>
-
-          {/* Skeleton loaders */}
-          {loading && (
-            <div className="row">
-              {Array.from({ length: maxCards }).map((_, idx) => (
-                <DomesticCardSkeleton key={idx} />
-              ))}
-            </div>
-          )}
-
-          {/* Error state */}
-          {error && (
-            <div className="alert alert-danger text-center my-4" role="alert">
-              {error}
-            </div>
-          )}
-
-          {/* Hotel cards — same component as the main hotel section */}
-          {!loading && !error && (
-            <div className="row">
-              {hotels.map((hotel, idx) => (
-                <DomesticCard key={idx} hotel={hotel} location={location} />
-              ))}
-            </div>
-          )}
+          <a
+            href={`/destination/${locationSlug}`}
+            onClick={navigateAll}
+            className="tp-btn-sm fw-600 tp-ff-inter"
+            style={{
+              background: "var(--tp-theme-1, #84c418)",
+              color: "#fff",
+              padding: "9px 18px",
+              borderRadius: "999px",
+              textDecoration: "none",
+            }}
+          >
+            View all stays <i className="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
         </div>
-      </section>
-      {/* tp-tour-area-end */}
-    </>
+
+        {error && (
+          <div className="alert alert-danger text-center my-4" role="alert">
+            {error}
+          </div>
+        )}
+
+        {!error && (
+          <phantom-ui loading={loading || undefined} style={{ display: "block" }}>
+            <div className="row g-4">
+              {(loading && hotels.length === 0 ? PLACEHOLDER_STAYS.slice(0, maxCards) : hotels).map((hotel, idx) => (
+                <DomesticCard key={hotel.place_id || idx} hotel={hotel} location={location} />
+              ))}
+            </div>
+          </phantom-ui>
+        )}
+      </div>
+    </section>
   );
 };
 
