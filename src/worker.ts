@@ -2215,7 +2215,7 @@ Output ONLY valid JSON matching this schema:
           status: 200,
           headers: {
             "Content-Type": "application/json",
-            "Cache-Control": "public, max-age=3600",
+            "Cache-Control": "no-store",
             ...corsHeaders,
           },
         }
