@@ -3,6 +3,7 @@ import { queryHotelCatalog } from "./server/hotel-catalog";
 export interface Env extends SerpSecrets {
   PLACES_DB?: any;
   SERP_API_KEY_5?: string;
+  PEXELS_API?: string;
   PEXELS_API_KEY?: string;
   PEXELS_API_KEYS?: string;
   PEXELS_API_KEY_1?: string;
@@ -2135,6 +2136,7 @@ Output ONLY valid JSON matching this schema:
       const orientation = url.searchParams.get("orientation") || "";
 
       const rawPexelsKeys = [
+        env?.PEXELS_API,
         ...(env?.PEXELS_API_KEYS || "").split(","),
         env?.PEXELS_API_KEY,
         env?.PEXELS_API_KEY_1,
