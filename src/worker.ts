@@ -187,8 +187,9 @@ export default {
 
     if (request.method === "GET" && ["/api/destination-places", "/api/destination-hotels"].includes(url.pathname)) {
       const hotels = url.pathname === "/api/destination-hotels";
+      const placesDb = env.PLACES_DB || env.HOTELS_DB;
       try {
-        const row = await env.PLACES_DB?.prepare(
+        const row = await placesDb?.prepare(
           hotels ? "SELECT hotels_json AS catalog FROM destination_hotels WHERE slug = ?"
             : "SELECT places_json AS catalog FROM destination_places WHERE slug = ?"
         ).bind(url.searchParams.get("slug") || "").first();
