@@ -4,6 +4,13 @@ export interface Env extends SerpSecrets {
   PLACES_DB?: any;
   SERP_API_KEY_5?: string;
   PEXELS_API_KEY?: string;
+  PEXELS_API_KEYS?: string;
+  PEXELS_API_KEY_1?: string;
+  PEXELS_API_KEY_2?: string;
+  PEXELS_API_KEY_3?: string;
+  PEXELS_API_KEY_4?: string;
+  PEXELS_API_KEY_5?: string;
+  PEXELS_KEY?: string;
   VITE_PEXELS_API_KEY?: string;
   GROQ_API_KEY?: string;
   OPENAI_API_KEY?: string;
@@ -2128,11 +2135,18 @@ Output ONLY valid JSON matching this schema:
       const orientation = url.searchParams.get("orientation") || "";
 
       const rawPexelsKeys = [
+        ...(env?.PEXELS_API_KEYS || "").split(","),
         env?.PEXELS_API_KEY,
+        env?.PEXELS_API_KEY_1,
+        env?.PEXELS_API_KEY_2,
+        env?.PEXELS_API_KEY_3,
+        env?.PEXELS_API_KEY_4,
+        env?.PEXELS_API_KEY_5,
+        env?.PEXELS_KEY,
         env?.VITE_PEXELS_API_KEY,
         "y6WP5reQNH7abdL2uzdLTyV8pq0kMmF3CHf7ZNkiHo98DXIvORUOBSfi",
       ];
-      const pexelsKeys = rawPexelsKeys.filter((k): k is string => !!(k && k.trim()));
+      const pexelsKeys = [...new Set(rawPexelsKeys.map((k) => k?.trim()).filter((k): k is string => !!k))];
 
       const endpoint =
         type === "video"

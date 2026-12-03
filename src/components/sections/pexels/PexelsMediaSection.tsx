@@ -70,10 +70,9 @@ export async function fetchPexelsImage(query: string, orientation?: string | nul
     if (proxyRes.ok) {
       const data = await proxyRes.json();
       const photos = data.photos || [];
-      if (photos.length > 0) {
-        imageCache.set(cacheKey, photos);
-        return photos;
-      }
+      const resolved = photos.length > 0 ? photos : CURATED_FALLBACK_IMAGES;
+      imageCache.set(cacheKey, resolved);
+      return resolved;
     }
   } catch (e) {
     // Fallback to direct Pexels API
